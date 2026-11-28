@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "status": "partial_not_ready_for_full_model",
+  "timezone": "Asia/Seoul",
+  "study_area": {
+    "name": "염리4",
+    "notice": "서울특별시 고시 제2025-718호",
+    "notice_date": "2025-12-18",
+    "gazette_no": 4112,
+    "area_m2": 48423,
+    "planned_households": 1120,
+    "planned_general_households": 862,
+    "planned_rental_households": 258,
+    "notice_net_increase_households": 354,
+    "planned_public_walkway_count": 1,
+    "planned_public_walkway_width_m": 10,
+    "legal_boundary_wgs84": null,
+    "required_access_points_wgs84": null,
+    "reference_parcel_pnu": "1144010900104880014",
+    "planning_reference_file": "redevelopment_reference.geojson"
+  },
+  "search": {
+    "bbox_wgs84": [
+      126.934,
+      37.54,
+      126.961,
+      37.566
+    ],
+    "direction": "outbound",
+    "baseline_dates": [
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13"
+    ],
+    "departures_kst": [
+      "07:00",
+      "09:00"
+    ],
+    "end_exclusive": true,
+    "hubs": [
+      "이대",
+      "아현",
+      "애오개",
+      "대흥",
+      "공덕"
+    ],
+    "target": "first 12 months with stabilized occupancy"
+  },
+  "modeling": {
+    "od_weight": 0.5,
+    "access_weight": 0.5,
+    "zero_for_nonterminal": 0,
+    "dead_end_reward": -1,
+    "discount": 1,
+    "unknown_links_or_turns_allowed": false,
+    "unverified_stop_or_terminal_allowed": false,
+    "travel_time_source_unit": null
+  },
+  "parameters": {
+    "stop_spacing_min_m": null,
+    "stop_spacing_max_m": null,
+    "route_distance_limit_m": null,
+    "route_time_limit_min": null,
+    "route_stop_count_limit": null,
+    "service_maximum_walk_min": null,
+    "new_bus_headway_min": null,
+    "existing_headway_file": null,
+    "confirmed_bus_vehicle_model": null,
+    "departure_trip_rate_per_occupied_household": null,
+    "occupancy_rates": null,
+    "od_minimum_time_improvement_min": null,
+    "accessibility_time_cap_min": null,
+    "low_access_cell_rule": null
+  },
+  "confirmed_hard_constraint_inputs": {
+    "road_links": null,
+    "turn_pairs": null,
+    "directional_stop_candidates": null,
+    "origin_terminal_candidates": null,
+    "destination_terminal_candidates": null
+  },
+  "future_site_grid_od": null
+}

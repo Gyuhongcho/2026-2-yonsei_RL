@@ -1,0 +1,184 @@
+{
+  "bus_run_counts.zip": {
+    "bytes": 13947977,
+    "reference_period": "2026-11-09–15",
+    "sha256": "e2cd076b7d7da26789b24ec31023f15ad58947f1ba5c5139f4c3b4ac153e6a08",
+    "source": "https://data.seoul.go.kr/dataList/OA-21220/F/1/datasetView.do",
+    "source_identifier": "OA-21220 / infSeq 3 / seq 261123"
+  },
+  "headway.xlsx": {
+    "bytes": 23863,
+    "reference_period": "2026-11-02",
+    "sha256": "fd006b483528d00d955293d2f7da149c6fd7d9bc25cd502833e269c652e5d7d4",
+    "source": "https://data.seoul.go.kr/dataList/OA-15262/F/1/datasetView.do",
+    "source_identifier": "OA-15262 / infSeq 2 / seq 51 / name and route ID only"
+  },
+  "living.zip": {
+    "bytes": 91513447,
+    "reference_period": "2026-10-29",
+    "sha256": "20c1546b7fdc2293db537440af9df66906750f183b5ed997bf5a74d3b3a020d8",
+    "source": "https://data.seoul.go.kr/dataList/OA-22657/F/1/datasetView.do",
+    "source_identifier": "OA-22657 / infSeq 1 / seq 261029"
+  },
+  "mapo_cadastral.zip": {
+    "bytes": 3853539,
+    "reference_period": "2026-08-28",
+    "sha256": "9762a840f1447781beb91075590a8ed8ca612fcae91e158de8f4f1e2a638a62c",
+    "source": "https://www.data.go.kr/data/15162460/fileData.do",
+    "source_identifier": "dataset 15162460 / FILE_000000007637066 / detail 1 / includes LP_PA_CBND"
+  },
+  "notice_2025_718.pdf": {
+    "bytes": 1205465,
+    "reference_period": "2025-12-18",
+    "sha256": "809039ff036fc73a5c28c50b0c3a73a40360b5e1c698226b6765b2cc498d3e6e",
+    "source": "https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20251217162958_75587.pdf#page=385",
+    "source_identifier": "Seoul Gazette 4112 / printed pp. 384–412 extracted"
+  },
+  "od_10.zip": {
+    "bytes": 9269400,
+    "reference_period": "2026-11-10",
+    "sha256": "b12499dcaf8fe5184933df5591a51abc3a5cec2a9481d960ad6ed6f668069be5",
+    "source": "https://data.seoul.go.kr/dataList/OA-21222/F/1/datasetView.do",
+    "source_identifier": "OA-21222 / infSeq 1 / seq 261110"
+  },
+  "od_11.zip": {
+    "bytes": 9353023,
+    "reference_period": "2026-11-11",
+    "sha256": "4ab6f2110f214a1cb8f3bf8b457c16a4dc8fdfdd7398d1fdc840fdea22132e3e",
+    "source": "https://data.seoul.go.kr/dataList/OA-21222/F/1/datasetView.do",
+    "source_identifier": "OA-21222 / infSeq 1 / seq 261111"
+  },
+  "od_12.zip": {
+    "bytes": 9335287,
+    "reference_period": "2026-11-12",
+    "sha256": "3cd8aaddce127817afad87dc9554da3c4c0c1366e926665d4927a95ed3ba13b5",
+    "source": "https://data.seoul.go.kr/dataList/OA-21222/F/1/datasetView.do",
+    "source_identifier": "OA-21222 / infSeq 1 / seq 261112"
+  },
+  "od_13.zip": {
+    "bytes": 9417457,
+    "reference_period": "2026-11-13",
+    "sha256": "83296b98df4f9634b3ab53ff6db3eeb54310fc61f4f7cb4b128bab05dc3b9cd8",
+    "source": "https://data.seoul.go.kr/dataList/OA-21222/F/1/datasetView.do",
+    "source_identifier": "OA-21222 / infSeq 1 / seq 261113"
+  },
+  "od_9.zip": {
+    "bytes": 9163864,
+    "reference_period": "2026-11-09",
+    "sha256": "9cd39ef06c3119d862cf495a096729e3eb8f81b79069d6f1e39cdad72521b63d",
+    "source": "https://data.seoul.go.kr/dataList/OA-21222/F/1/datasetView.do",
+    "source_identifier": "OA-21222 / infSeq 1 / seq 261109"
+  },
+  "osm_00.xml": {
+    "bytes": 2200856,
+    "reference_period": "acquired 2026-11-29",
+    "sha256": "8437ee1638dae2ef8afd6e738c47012d9e4f062fef0d8ff9f4aff7d1e4ceaa5c",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=126.9340000,37.5400000,126.9430000,37.5486667",
+    "source_identifier": "WGS84 map extract / © OpenStreetMap contributors / ODbL"
+  },
+  "osm_01.xml": {
+    "bytes": 3921305,
+    "reference_period": "acquired 2026-11-29",
+    "sha256": "7174c4f11778cfa7f680b8c78c37a93809d21fb68f7bfda412d537c0c2a64e02",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=126.9340000,37.5486667,126.9430000,37.5573333",
+    "source_identifier": "WGS84 map extract / © OpenStreetMap contributors / ODbL"
+  },
+  "osm_02.xml": {
+    "bytes": 4507003,
+    "reference_period": "acquired 2026-11-29",
+    "sha256": "2399de3daeb6d8ea5b3763d0e7a77e58e364dad78f6a4425262d5fb900da7405",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=126.9340000,37.5573333,126.9430000,37.5660000",
+    "source_identifier": "WGS84 map extract / © OpenStreetMap contributors / ODbL"
+  },
+  "osm_10.xml": {
+    "bytes": 2355263,
+    "reference_period": "acquired 2026-11-29",
+    "sha256": "a4ae3582cd581c4934cbc4de93c280419cfc648d4f522864c0259bdc5fe3c541",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=126.9430000,37.5400000,126.9520000,37.5486667",
+    "source_identifier": "WGS84 map extract / © OpenStreetMap contributors / ODbL"
+  },
+  "osm_11.xml": {
+    "bytes": 2565372,
+    "reference_period": "acquired 2026-11-29",
+    "sha256": "c7dc149b92f5671be25c8fabf7639de0974d4898cab2869395f59b4079ae1531",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=126.9430000,37.5486667,126.9520000,37.5573333",
+    "source_identifier": "WGS84 map extract / © OpenStreetMap contributors / ODbL"
+  },
+  "osm_12.xml": {
+    "bytes": 1463273,
+    "reference_period": "acquired 2026-11-29",
+    "sha256": "5d951fe4fa96d546d16fefe8564f1593a6ea9687bf040c962394556a6cae13da",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=126.9430000,37.5573333,126.9520000,37.5660000",
+    "source_identifier": "WGS84 map extract / © OpenStreetMap contributors / ODbL"
+  },
+  "osm_20.xml": {
+    "bytes": 2397625,
+    "reference_period": "acquired 2026-11-29",
+    "sha256": "4c54c284b70c1c9c960b9c9917664c57459900a66d273a01f1e5525d6659832e",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=126.9520000,37.5400000,126.9610000,37.5486667",
+    "source_identifier": "WGS84 map extract / © OpenStreetMap contributors / ODbL"
+  },
+  "osm_21.xml": {
+    "bytes": 2997800,
+    "reference_period": "acquired 2026-11-29",
+    "sha256": "315a1ffd9cc4553292a4b7c240ad90e4fec459e3b0eff657dcdc7724b995e0b2",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=126.9520000,37.5486667,126.9610000,37.5573333",
+    "source_identifier": "WGS84 map extract / © OpenStreetMap contributors / ODbL"
+  },
+  "osm_22.xml": {
+    "bytes": 1468348,
+    "reference_period": "acquired 2026-11-29",
+    "sha256": "1d0e23fee51a47c67e7e248fda9fae95e1b42f7fd65b529e8fe306b35a662b6b",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=126.9520000,37.5573333,126.9610000,37.5660000",
+    "source_identifier": "WGS84 map extract / © OpenStreetMap contributors / ODbL"
+  },
+  "rail.csv": {
+    "bytes": 39144,
+    "reference_period": "provider snapshot undated",
+    "sha256": "91b65ef4c9283fdc632f6748e9b1924e50b7c298fbb23bca9df076b383627a7b",
+    "source": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=36",
+    "source_identifier": "download.do?id=10229, re-encoded UTF-8"
+  },
+  "rail_schedule.csv": {
+    "bytes": 44740932,
+    "reference_period": "2025-09-30",
+    "sha256": "46b6d9e2c2e1e23632fa72208a3ca5dc6aeba9013c403ee6f52747fec2b9a9e2",
+    "source": "https://data.seoul.go.kr/dataList/OA-22522/F/1/datasetView.do",
+    "source_identifier": "OA-22522 / infSeq 2 / seq 1"
+  },
+  "rail_standard_section_times.csv": {
+    "bytes": 7735,
+    "reference_period": "2024-08-10",
+    "sha256": "45e83a8cad99f70445e386d1f817a3159be679b8f4cba6f83faa5fbc63b47ded",
+    "source": "https://data.seoul.go.kr/dataList/OA-12034/F/1/datasetView.do",
+    "source_identifier": "OA-12034 / infSeq 1 / seq 9"
+  },
+  "routes.xlsx": {
+    "bytes": 3262905,
+    "reference_period": "2026-11-02",
+    "sha256": "f69a815276cc8208138f53e28f5a6b6a1de86d7cf3c604eec8bdcb2478d4c039",
+    "source": "https://data.seoul.go.kr/dataList/OA-1095/F/1/datasetView.do",
+    "source_identifier": "OA-1095 / infSeq 2 / seq 61"
+  },
+  "seoulplan.zip": {
+    "bytes": 2516298,
+    "reference_period": "2026-09-01",
+    "sha256": "7788af6b3a2815bcbf529b1e005c9fb6d9828288fbedeec586a13e706c301703",
+    "source": "https://data.seoul.go.kr/dataList/OA-22712/F/1/datasetView.do",
+    "source_identifier": "OA-22712 / infSeq 1 / seq 5 / 염리4 PRESENT_SN 11440UQ120PS202605210001"
+  },
+  "stops.xlsx": {
+    "bytes": 741535,
+    "reference_period": "2026-11-02",
+    "sha256": "0de717f98670070f9152bd89a024591e46ca908ab837c989c91440f8bb370420",
+    "source": "https://data.seoul.go.kr/dataList/OA-15067/A/1/datasetView.do",
+    "source_identifier": "OA-15067 / infSeq 1 / seq 60"
+  },
+  "travel.zip": {
+    "bytes": 25995196,
+    "reference_period": "2026-11-09–15, subset 09–13",
+    "sha256": "4233f6e1a8b3f8954900ca191923d5c525eb9fa57e89312cca3fa607b469df4c",
+    "source": "https://data.seoul.go.kr/dataList/OA-21217/S/1/datasetView.do",
+    "source_identifier": "OA-21217 / infSeq 3 / seq 261123"
+  }
+}
