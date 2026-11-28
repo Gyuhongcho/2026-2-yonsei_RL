@@ -1,6 +1,16 @@
 {
   "schema_version": 1,
   "status": "partial_not_ready_for_full_model",
+  "first_comparison_input": {
+    "status": "approved_for_first_comparison",
+    "review_date": "2026-11-29",
+    "parameters": "experiment_parameters.json",
+    "network": "experiment/network.json",
+    "demand": "experiment/demand.json",
+    "passenger_times": "experiment/passenger_times.json",
+    "verification": "experiment/verification.json",
+    "verification_sha256": "da0a7ab26c3860dadbba87caf3269696fd754ac0ee45cd2776bfc4f56a923903"
+  },
   "timezone": "Asia/Seoul",
   "study_area": {
     "name": "염리4",

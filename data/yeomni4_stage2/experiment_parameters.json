@@ -1,0 +1,44 @@
+{
+  "planned_households": 1120,
+  "topis_stop_match_max_m": 45,
+  "topis_max_vertex_gap_m": 200,
+  "transition_max_gap_m": 20,
+  "stop_spacing_min_m": 80,
+  "stop_spacing_max_m": 850,
+  "route_distance_limit_m": 5000,
+  "route_time_limit_min": 35,
+  "route_stop_count_limit": 16,
+  "service_maximum_walk_min": 5,
+  "new_bus_headway_min": 8,
+  "new_stop_dwell_min": 0.3,
+  "walk_m_per_min": 72,
+  "walk_boundary_buffer_m": 150,
+  "anchor_connector_max_m": 100,
+  "analysis_connector_max_m": 70,
+  "stop_connector_max_m": 65,
+  "hub_entrance_connector_max_m": 50,
+  "hub_entrance_max_station_distance_m": 300,
+  "hub_disambiguation_margin_m": 40,
+  "demand_scenarios": {
+    "low": {
+      "occupancy": 0.75,
+      "rate_factor": 0.8
+    },
+    "base": {
+      "occupancy": 0.9,
+      "rate_factor": 1
+    },
+    "high": {
+      "occupancy": 1,
+      "rate_factor": 1.2
+    }
+  },
+  "grid_m": 250,
+  "site_min_grid_overlap_m2": 100,
+  "residential_min_area_m2": 350,
+  "od_minimum_time_improvement_min": 2,
+  "accessibility_time_cap_min": 60,
+  "start_radius_m": 1500,
+  "witness_search_max_paths": 50000,
+  "fallback_rail_wait_min": 3
+}
