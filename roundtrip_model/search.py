@@ -177,6 +177,17 @@ class Budget:
         return result["score"]
 
 
+def beam_priority(env, state, benefit):
+    leg = state.legs[-1]
+    covered = sum(len(item.covers) for item in state.legs) / (2 * len(env.required))
+    remaining = max(0., 1 - leg.minutes / env.config["leg_time_min"])
+    goal = state.outer[0] if len(state.legs) == 1 else state.site[1]
+    xy = env.roads.stops[leg.stops[-1]].xy
+    distance = hypot(*(a - b for a, b in zip(xy, env.roads.stops[goal].xy)))
+    progress = 1 - min(1., distance / env.config["leg_distance_m"])
+    return benefit + .25 * covered + .025 * remaining + .10 * progress + .10 * env.preference(state)
+
+
 def beam(env, evaluator, budget_limit, width, seed):
     started = perf_counter()
     budget = Budget(evaluator, budget_limit)
@@ -186,15 +197,7 @@ def beam(env, evaluator, budget_limit, width, seed):
     def rank(state):
         nonlocal partial
         partial += 1
-        leg = state.legs[-1]
-        benefit = evaluator.partial(state)
-        covered = sum(len(item.covers) for item in state.legs) / (2 * len(env.required))
-        remaining = max(0., 1 - leg.minutes / env.config["leg_time_min"])
-        goal = state.outer[0] if len(state.legs) == 1 else state.site[1]
-        xy = env.roads.stops[leg.stops[-1]].xy
-        distance = hypot(*(a - b for a, b in zip(xy, env.roads.stops[goal].xy)))
-        progress = 1 - min(1., distance / env.config["leg_distance_m"])
-        return benefit + .25 * covered + .025 * remaining + .10 * progress + .10 * env.preference(state), rng.random()
+        return beam_priority(env, state, evaluator.partial(state)), rng.random()
 
     frontier = nlargest(width, env.starts, key=rank)
     while frontier and budget.used < budget.limit:
@@ -212,7 +215,7 @@ def beam(env, evaluator, budget_limit, width, seed):
     return budget, {"expanded": expanded, "partial": partial, "seconds": perf_counter() - started}
 
 
-def monte_carlo(env, evaluator, budget_limit, episodes, epsilon, seed):
+def monte_carlo(env, evaluator, budget_limit, episodes, epsilon, seed, *, learn=True):
     started = perf_counter()
     rng = Random(seed)
     budget = Budget(evaluator, budget_limit)
@@ -246,9 +249,10 @@ def monte_carlo(env, evaluator, budget_limit, episodes, epsilon, seed):
         if len(state.turns) == 2:
             discovered += 1
             reward = budget.score(state)
-        for key in dict.fromkeys(transitions):
-            visits[key] = visits.get(key, 0) + 1
-            q[key] = q.get(key, 0.) + (reward - q.get(key, 0.)) / visits[key]
+        if learn:
+            for key in dict.fromkeys(transitions):
+                visits[key] = visits.get(key, 0) + 1
+                q[key] = q.get(key, 0.) + (reward - q.get(key, 0.)) / visits[key]
         if budget.used == budget.limit:
             break
     return budget, {"episodes": completed_episodes, "expanded": expanded, "successful": discovered,

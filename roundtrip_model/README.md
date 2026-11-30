@@ -4,8 +4,14 @@
 
 ```sh
 python3 -m pip install -r roundtrip_model/requirements.txt
+python3 -m roundtrip_model.export_network --check
 python3 -m roundtrip_model --output /tmp/yeomni4-comparison.json
+python3 -m roundtrip_model.diagnostics /tmp/yeomni4-comparison.json --output /tmp/yeomni4-diagnostics.json
 ```
+
+[공동탐색망](../data/yeomni4_stage2/roundtrip/common_search_network.json)은 방향성 OSM 링크 9,648개, 방향별 정차 후보 197개, 기종점 조합 10,648개, 필수 접근점과 회전 제한을 기록한 스냅샷이다. 링크·정차·기종점 순서는 양쪽 알고리즘이 사용한 입력의 순서를 따른다. 현행망 기준 평가를 위한 기존 버스 도로·정차 연결은 종전 `roundtrip/network.json`에 있다. 기존 정차 후보의 방향 근거를 추정할 때는 관측 선형의 정류장 부근 진행 방향을 사용한다. `export_network --check`는 원본 입력의 해시를 포함해 모델이 재구성한 검색망을 저장된 스냅샷과 대조한다. 기본 검증은 Python 3.9.6, NumPy 2.0.2, SciPy 1.13.1에서 수행했다.
+
+`diagnostics`는 본 실행에서 선택한 ε와 시드, 완성 노선 평가 예산으로 Q값 갱신을 끈 탐색을 재실행한다. RL이 선택한 기종점 조합의 초기 빔 순위도 같은 동점 처리 규칙으로 계산한다. 본 실행과 같은 에피소드 상한을 사용하며, 기본값은 3,000이다. [실험 인사이트](../RL_실험_인사이트.md)
 
 `--smoke-days 1 --budget 2 --beam-widths 8 --epsilons .25 --seeds 42`를 추가하면 파이프라인을 짧게 확인할 수 있다. 본 실행에서 두 방법은 학습 날짜로 탐색하며, 조정 날짜에서 시드별 후보의 평균 점수로 설정을 고른다. 후보를 못 찾은 시드는 설정을 비교할 때 −1점으로 센다. 설정을 고른 뒤 최종 평가 날짜에서 고정된 노선을 다시 평가한다. 10월 27일 오전을 포함한 민감도 결과는 별도 필드에 기록한다. JSON에는 구성 점수, 공통 완성 노선 평가 횟수, 최고 점수 추이, 후보를 낸 실행 비율, 소요 시간, 정차 좌표, 방향별 OSM 링크와 회차 링크가 들어간다.
 
