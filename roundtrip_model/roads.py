@@ -30,9 +30,10 @@ class Path:
 
 
 class Roads:
-    def __init__(self, osm, walk, config):
+    def __init__(self, osm, walk, config, boundary_edges=()):
         self.config = config
-        self.xy = {key: self.metric(xy) for key, xy in osm["nodes_wgs84"].items()}
+        self.nodes_wgs84 = osm["nodes_wgs84"]
+        self.xy = {key: self.metric(xy) for key, xy in self.nodes_wgs84.items()}
         # Calibrate coordinates against the published EPSG:5186 walking nodes.
         shared = sorted(self.xy.keys() & walk["nodes"].keys())
         self.transform = np.linalg.lstsq(
@@ -54,9 +55,8 @@ class Roads:
             for index, (a, b) in enumerate(zip(row["nodes"], row["nodes"][1:])):
                 if a not in self.xy or b not in self.xy or a == b:
                     continue
-                if not all(west <= x <= east and south <= y <= north for x, y in
-                           (osm["nodes_wgs84"][a], osm["nodes_wgs84"][b])):
-                    continue
+                inside = all(west <= x <= east and south <= y <= north for x, y in
+                             (self.nodes_wgs84[a], self.nodes_wgs84[b]))
                 meters = hypot(*(x - y for x, y in zip(self.xy[a], self.xy[b])))
                 if meters == 0:
                     continue
@@ -64,6 +64,8 @@ class Roads:
                     if (one in {"yes", "true", "1"} and excluded == "yes") or one == excluded:
                         continue
                     edge = f"{way}:{index}:{name}"
+                    if not inside and edge not in boundary_edges:
+                        continue
                     self.edges[edge] = (start, end, way, meters)
                     self.after[start].append(edge)
         for rule in osm["mapped_restriction_relations"].values():

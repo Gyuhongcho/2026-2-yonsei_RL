@@ -1,5 +1,6 @@
 {
   "bbox": [126.934, 37.54, 126.961, 37.566],
+  "boundary_supplement": "roundtrip/idae_bugo_osm.json",
   "road_classes": ["trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "residential", "unclassified", "living_street", "busway", "service"],
   "service_types": ["busway", "bus"],
   "allow_u_turn": false,

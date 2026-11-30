@@ -9,7 +9,9 @@ python3 -m roundtrip_model --output /tmp/yeomni4-comparison.json
 python3 -m roundtrip_model.diagnostics /tmp/yeomni4-comparison.json --output /tmp/yeomni4-diagnostics.json
 ```
 
-[공동탐색망](../data/yeomni4_stage2/roundtrip/common_search_network.json)은 방향성 OSM 링크 9,648개, 방향별 정차 후보 197개, 기종점 조합 10,648개, 필수 접근점과 회전 제한을 기록한 스냅샷이다. 링크·정차·기종점 순서는 양쪽 알고리즘이 사용한 입력의 순서를 따른다. 현행망 기준 평가를 위한 기존 버스 도로·정차 연결은 종전 `roundtrip/network.json`에 있다. 기존 정차 후보의 방향 근거를 추정할 때는 관측 선형의 정류장 부근 진행 방향을 사용한다. `export_network --check`는 원본 입력의 해시를 포함해 모델이 재구성한 검색망을 저장된 스냅샷과 대조한다. 기본 검증은 Python 3.9.6, NumPy 2.0.2, SciPy 1.13.1에서 수행했다.
+[공통 탐색망](../data/yeomni4_stage2/roundtrip/common_search_network.json)은 방향성 OSM 링크 9,688개, 방향별 정차 후보 199개, 기종점 조합 10,736개, 필수 접근점과 회전 제한을 기록한 스냅샷이다. 링크·정차·기종점 순서는 두 알고리즘의 공통 입력 순서를 따른다. 현행망 기준 평가를 위한 기존 버스 도로·정차 연결은 종전 `roundtrip/network.json`에 있다. 기존 정차 후보의 방향 근거를 추정할 때는 관측 선형의 정류장 부근 진행 방향을 사용한다. `export_network --check`는 입력 파일의 줄바꿈을 LF로 통일해 계산한 해시와 재구성한 탐색망을 저장된 스냅샷과 대조한다.
+
+이대부고는 서울시 정류장 좌표를 이용해 ARS 13120과 13121을 각각 OSM의 진행 방향 링크에 수동 매칭했다. [보완 입력](../data/yeomni4_stage2/roundtrip/idae_bugo_osm.json)의 40개 링크는 금화터널 전 봉원고가 아래 회차와 탐색 경계 안 복귀에 해당한다. 도로망에서 확인한 13120 도착 → 13121 출발 연결은 약 217m다. 기존 결과의 실험 입력은 PR #2 시점의 공통망이며, 이 보완 입력을 대상으로 비교 실험을 다시 실행하지 않았다.
 
 `diagnostics`는 본 실행에서 선택한 ε와 시드, 완성 노선 평가 예산으로 Q값 갱신을 끈 탐색을 재실행한다. RL이 선택한 기종점 조합의 초기 빔 순위도 같은 동점 처리 규칙으로 계산한다. 본 실행과 같은 에피소드 상한을 사용하며, 기본값은 3,000이다. [실험 인사이트](../RL_실험_인사이트.md)
 

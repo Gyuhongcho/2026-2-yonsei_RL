@@ -25,7 +25,15 @@ def load_network(config):
     reference = load("roundtrip/network.json")
     proposed = load("roundtrip/evidence_audit.json")["stop_locations"]["points"]
     walk = load("roundtrip/passenger_times.json")["walk"]
-    roads = Roads(load("osm_candidate_network.json"), walk, config)
+    osm = load("osm_candidate_network.json")
+    supplement_path = config.get("boundary_supplement")
+    supplement = load(supplement_path) if supplement_path else {}
+    for field in ("nodes_wgs84", "highway_ways", "mapped_restriction_relations"):
+        osm[field].update(supplement.get(field, {}))
+    boundary_edges = frozenset(supplement.get("boundary_edges", ()))
+    roads = Roads(osm, walk, config, boundary_edges)
+    if not boundary_edges <= roads.edges.keys():
+        raise ValueError(f"Supplement links excluded by road rules: {sorted(boundary_edges - roads.edges.keys())}")
     anchors = reference["site_anchors"]
     nodes = {key: idx for idx, key in enumerate(walk["nodes"])}
     edges = [(nodes[a], nodes[b], meters) for a, b, meters in walk["edges"]]
@@ -35,6 +43,12 @@ def load_network(config):
         name: (dijkstra(graph, indices=nodes[point["walk"]["node"]]), point["walk"]["connector_m"])
         for name, point in anchors.items()
     }
+
+    def served_anchors(connection):
+        node, meters = connection
+        return [name for name, (dist, connector) in walks.items()
+                if dist[nodes[node]] + connector + meters <= config["walk_mpm"] * config["service_walk_min"]]
+
     for row in proposed:
         xy = roads.metric(row["centerline_wgs84"])
         edge = row["id"].rsplit(":", 1)[0]
@@ -57,14 +71,18 @@ def load_network(config):
                 sign = 1 if which == "entry" else -1
                 direction = tuple(sign * (b - a) for a, b in zip(points[0], end))
                 directions[stop, action[f"{which}_link"]].append(direction)
+    manual_stops = supplement.get("stops", ())
+    manual_ids = {row["stop_id"] for row in manual_stops}
     for row in reference["directional_existing_nodes"]:
         walk = row["walk"]
-        if not walk:
+        if not walk or row["stop_id"] in manual_ids:
             continue
         xy = roads.metric(row["wgs84"])
         stop = row["stop_id"], row["link_id"]
         candidates = []
         for edge, (start, finish, _, length) in roads.edges.items():
+            if edge in boundary_edges:
+                continue
             _, gap = roads.offset(xy, edge)
             if gap > config["stop_match_m"]:
                 continue
@@ -76,10 +94,14 @@ def load_network(config):
             continue
         _, edge = min(candidates)
         connection = walk["node"], walk["connector_m"]
-        covers = [name for name, (dist, connector) in walks.items()
-                  if dist[nodes[connection[0]]] + connector + connection[1] <=
-                  config["walk_mpm"] * config["service_walk_min"]]
-        roads.add_stop(":".join(stop), edge, xy, connection, covers)
+        roads.add_stop(":".join(stop), edge, xy, connection, served_anchors(connection))
+    for row in manual_stops:
+        xy = roads.metric(row["wgs84"])
+        edge = row["edge"]
+        if roads.offset(xy, edge)[1] > config["stop_match_m"]:
+            raise ValueError(f"Stop {row['ars_id']} is too far from supplemental link {edge}")
+        connection = roads.walking(xy)
+        roads.add_stop(f"{row['stop_id']}:{edge}", edge, xy, connection, served_anchors(connection))
     return Environment(roads, anchors, config)
 
 

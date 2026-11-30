@@ -18,6 +18,10 @@ def build_snapshot(config):
     node_ids = sorted({node for edge in roads.edges.values() for node in edge[:2]})
     terminal_options = dict.fromkeys((state.site, state.outer) for state in env.starts)
     anchors = load("roundtrip/network.json")["site_anchors"]
+    sources = ["osm_candidate_network.json", "roundtrip/network.json",
+               "roundtrip/evidence_audit.json", "roundtrip/passenger_times.json"]
+    if config.get("boundary_supplement"):
+        sources.append(config["boundary_supplement"])
     return {
         "schema": "yeomni4-common-search-network-v1",
         "attribution": osm["attribution"],
@@ -25,9 +29,8 @@ def build_snapshot(config):
         "status": "Modeled from OSM. Proposal stops and road-based turnarounds require field verification.",
         "config": config,
         "source_sha256": {
-            name: hashlib.sha256((STAGE / name).read_bytes()).hexdigest()
-            for name in ("osm_candidate_network.json", "roundtrip/network.json",
-                         "roundtrip/evidence_audit.json", "roundtrip/passenger_times.json")
+            name: hashlib.sha256((STAGE / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            for name in sources
         },
         "local_xy": {
             "formula": "x=(longitude-126.95)*111320*cos(37.55 degrees), y=(latitude-37.55)*111000",
@@ -35,7 +38,7 @@ def build_snapshot(config):
         },
         "required_anchors": anchors,
         "node_columns": ["id", "longitude", "latitude", "x_m", "y_m"],
-        "nodes": [[key, *osm["nodes_wgs84"][key], *roads.xy[key]] for key in node_ids],
+        "nodes": [[key, *roads.nodes_wgs84[key], *roads.xy[key]] for key in node_ids],
         "edge_columns": ["id", "from_node", "to_node", "osm_way", "length_m"],
         "directed_edges": [[key, *values] for key, values in roads.edges.items()],
         "stop_columns": ["id", "edge", "edge_offset_m", "x_m", "y_m", "walk_node",
@@ -77,7 +80,7 @@ def main():
     snapshot = build_snapshot(config)
     payload = encode(snapshot)
     if args.check:
-        if not args.output.exists() or args.output.read_bytes() != payload:
+        if not args.output.exists() or args.output.read_bytes().replace(b"\r\n", b"\n") != payload:
             parser.exit(1, f"Common network differs from {args.output}\n")
     else:
         args.output.write_bytes(payload)
