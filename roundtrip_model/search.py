@@ -48,6 +48,12 @@ class Environment:
         )
         if not self.starts:
             raise ValueError("No terminal pair can serve all required access points")
+        fixed_pair = config.get("fixed_terminal_pair")
+        if fixed_pair is not None:
+            pair_ids = tuple(fixed_pair)
+            self.starts = tuple(state for state in self.starts if (*state.site, *state.outer) == pair_ids)
+            if not self.starts:
+                raise ValueError("Fixed terminal pair is not an eligible start in the common network")
 
     def begin(self, key, arrival=None):
         stop = self.roads.stops[key]
