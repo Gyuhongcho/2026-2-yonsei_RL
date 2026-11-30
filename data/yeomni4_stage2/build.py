@@ -59,7 +59,7 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
-def load_bus_data(raw):
+def load_bus_data(raw, hours=HOURS):
     all_stops = {
         str(row["NODE_ID"]): [row["정류소명"], row["X좌표"], row["Y좌표"], row["정류소타입"], str(row["ARS_ID"])]
         for row in workbook_rows(raw / "stops.xlsx") if row["NODE_ID"] is not None
@@ -94,7 +94,7 @@ def load_bus_data(raw):
             continue
         time_rows += 1
         matched_dates.add(day)
-        for hour in HOURS:
+        for hour in hours:
             value = float(row[f"운행시간_{hour}시"] or 0)
             if value > 0:
                 times[key].append((day, hour, value))
@@ -217,7 +217,7 @@ def load_osm(raw):
 
 
 
-def load_supplementary_timing(raw, bus, rail):
+def load_supplementary_timing(raw, bus, rail, hours=HOURS):
     local_stops = set(bus["local_stop_ids"])
     stop_tuples = {(route, str(seq), node) for route, stops in bus["route_stops"].items()
                    for seq, node in stops if node in local_stops}
@@ -226,7 +226,7 @@ def load_supplementary_timing(raw, bus, rail):
         key = row["노선_ID"], row["정류장_순서"], row["정류장_ID"]
         if row["기준_날짜"] not in DATES or key not in stop_tuples:
             continue
-        for hour in HOURS:
+        for hour in hours:
             observed = row[f"버스운행횟수_{hour}시"]
             if observed:
                 counts.append([row["기준_날짜"], hour, *key, int(observed)])
@@ -234,7 +234,7 @@ def load_supplementary_timing(raw, bus, rail):
     station_ids = {station[0] for station in rail["stations"]}
     train_schedule = []
     for row in source_csv_rows(raw / "rail_schedule.csv"):
-        if row["SI_ID"].zfill(4) in station_ids and any(row[field][:2] in HOURS for field in ("STT", "EDT")):
+        if row["SI_ID"].zfill(4) in station_ids and any(row[field][:2] in hours for field in ("STT", "EDT")):
             train_schedule.append([row[field] for field in (
                 "LINE", "SI_ID", "STATION_NM", "WEEKTAG", "INOUTTAG", "TRAIN_NO", "STT", "EDT")])
     standard_times = list(source_csv_rows(raw / "rail_standard_section_times.csv"))

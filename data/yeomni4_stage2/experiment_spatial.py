@@ -139,7 +139,7 @@ def resident_households(raw):
     return int(result[2].replace(",", ""))
 
 
-def make_demand(raw, local_demand, site, area, anchors, snap, projector, params):
+def demand_geography(raw, site, area, anchors, snap, projector, params, include_unmapped=False):
     boundaries = json.loads((raw / "administrative_boundaries_20261001.geojson").read_text(encoding="utf-8"))
     neighborhoods = {}
     for feature in boundaries["features"]:
@@ -155,7 +155,7 @@ def make_demand(raw, local_demand, site, area, anchors, snap, projector, params)
     for code, (name, geom, clip) in sorted(neighborhoods.items()):
         point = clip.representative_point().coords[0]
         connection = snap(point, params["analysis_connector_max_m"])
-        if connection:
+        if connection or include_unmapped:
             destinations[code] = {"name": name, "xy": list(point), "walk": connection,
                                   "within_area_fraction": clip.area / geom.area}
     origins = {}
@@ -170,6 +170,11 @@ def make_demand(raw, local_demand, site, area, anchors, snap, projector, params)
                          "walk": {"node": access["node"], "connector_m": round(
                              access["connector_m"] + point.distance(Point(anchors[gate]["xy"])), 3)},
                          "area_m2": portion.area}
+    return origins, destinations
+
+
+def make_demand(raw, local_demand, site, area, anchors, snap, projector, params):
+    origins, destinations = demand_geography(raw, site, area, anchors, snap, projector, params)
     origin_area = sum(row["area_m2"] for row in origins.values())
     current = defaultdict(float)
     for _, hour, destination, _, flow in local_demand["yeomni_administrative_od_20261029"]:

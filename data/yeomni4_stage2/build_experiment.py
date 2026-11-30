@@ -15,8 +15,7 @@ from experiment_roads import (build_actions, bus_observations, collapse_shared_a
                               in_bounds, section_distance_km)
 from experiment_spatial import (make_demand, make_snapper, model_hubs, project_area, residential_points,
                                 site_anchors, to_projected, walking_and_housing)
-from experiment_times import (HOURS, accepted_route_examples, add_service, bus_edges, evaluate,
-                              passenger_graph, point_node, rail_edges, score, times_to_hub)
+from experiment_times import HOURS, bus_edges, evaluate, passenger_graph, rail_edges, times_to_hub
 
 
 def read(path):
@@ -84,16 +83,6 @@ def build(params, stage, raw, output):
     terminals = {k: rows for k, rows in terminals.items() if k in candidate_stops}
     coverage = make_coverage(walk, candidate_stops, anchors, params)
     assert set().union(*map(set, coverage.values())) == set(anchors), "Planned access points are not both served"
-    feasible, examined = accepted_route_examples(actions, terminals, coverage, params, limit=5000)
-    unique = {}
-    for witness in feasible:
-        unique.setdefault(tuple(witness["stop_ids"]), witness)
-    signatures = sorted(unique, key=lambda stops: (stops[0], stops[-1], len(stops), stops))
-    if len(signatures) > 36:
-        signatures = [signatures[round(i * (len(signatures) - 1) / 35)] for i in range(36)]
-    witnesses = [unique[key] for key in signatures]
-    if not witnesses:
-        raise ValueError(f"No feasible diagnostic route in {examined} examined paths. Review joins and parameters.")
 
     bus_time_coverage = {}
     bus_links = {}
@@ -111,22 +100,11 @@ def build(params, stage, raw, output):
     t0, a0 = evaluate(originals, demand, grids, selected, params)
     assert t0 and all(0 < time < float("inf") for time in t0.values())
     assert 0 < mean(a0.values()), "Access denominator is zero"
-    action_index = {action["id"]: action for action in actions}
     near_site_stops = {stop for stop, linked in coverage.items() if linked}
     observed_stop_od = Counter()
     for _, hour, source, destination, passengers in local_demand["local_bus_to_bus_od"]:
         if hour in HOURS and source in near_site_stops:
             observed_stop_od[destination] += passengers
-    for witness in witnesses:
-        graphs = {hour: graph.copy() for hour, graph in originals.items()}
-        route = [action_index[key] for key in witness["action_ids"]]
-        for hour, graph in graphs.items():
-            add_service(graph, route, candidate_stops, hour, params)
-        t1, a1 = evaluate(graphs, demand, grids, selected, params)
-        assert all(0 < value <= t0[key] + 1e-9 for key, value in t1.items())
-        witness["by_scenario"] = {
-            key: score(row, t0, t1, a0, a1, params) for key, row in demand["scenarios"].items()
-        }
     stats = {
         "topis_received_route_count": len(evidence), "matched_routes": len(profiles),
         "profile_notices": dict(bad_profiles), "excluded_action_checks": dict(bad_sections),
@@ -150,8 +128,6 @@ def build(params, stage, raw, output):
         "forecast_pairs_baseline_evaluated": len(t0),
         "residential_grids": len(grids), "low_access_grids": len(selected),
         "designated_hub_entrances": {key: len(value) for key, value in required_hubs.items()},
-        "feasibility_witnesses": len(witnesses), "paths_examined_for_feasibility": examined,
-        "distinct_feasible_stop_lists_seen": len(unique),
     }
     output.mkdir(parents=True, exist_ok=True)
     write_json(output / "network.json", {"actions": actions, "terminals": terminals,
@@ -165,11 +141,10 @@ def build(params, stage, raw, output):
                     "target_hubs": list(required_hubs), "grid_points": grids, "low_access_keys": selected,
                     "baseline_od_min": [[*key, round(value, 6)] for key, value in sorted(t0.items())],
                     "baseline_access_mean_min": a0, "metric_crs": "EPSG:5186"})
-    write_json(output / "verification.json", {"coverage": stats, "route_witnesses": witnesses,
+    write_json(output / "verification.json", {"coverage": stats,
                     "source_hashes": {file: sha256(extra / file) for file in (
                     "topis_route_evidence.json", "resident_households_202610.csv", "administrative_boundaries_20261001.geojson")}})
     print(json.dumps(stats, indent=2, ensure_ascii=False))
-    print("Witness scores:", [r["by_scenario"]["base"]["score"] for r in witnesses])
 
 
 def main():

@@ -70,10 +70,13 @@ def geometry_slice(points, origin, dest):
     return [[round(float(x), 7), round(float(y), 7)] for x, y in positions]
 
 
-def bus_observations(bus, supplementary):
+HOURS = ("07", "08")
+
+
+def bus_observations(bus, supplementary, hours=HOURS):
     section_times = {}
     for route, seq, next_seq, src, dst, _, _, readings in bus["section_times"]:
-        for hour in ("07", "08"):
+        for hour in hours:
             times = [value for _, observed_hour, value in readings if observed_hour == hour]
             if times:
                 section_times[route, int(seq), int(next_seq), src, dst, hour] = median(times)
@@ -126,7 +129,7 @@ def find_route_profiles(evidence, bus, project, parameters):
     return route_shapes, exclusions
 
 
-def section_distance_km(route_shapes, raw_times):
+def section_distance_km(route_shapes, raw_times, hours=HOURS):
     """Validate the proposed seconds interpretation against route distances."""
     implied_speeds = []
     for route, (_, _, matches, _, historical) in route_shapes.items():
@@ -135,7 +138,7 @@ def section_distance_km(route_shapes, raw_times):
             distance = b.offset - a.offset
             if key not in historical or not 80 <= distance <= 1500:
                 continue
-            for hour in ("07", "08"):
+            for hour in hours:
                 observed = raw_times.get((route, *key, hour))
                 if observed:
                     implied_speeds.append(3.6 * distance / observed)
@@ -150,7 +153,7 @@ def section_distance_km(route_shapes, raw_times):
             "median_kmh_if_seconds": round(center, 3), "median_kmh_if_minutes": round(center / 60, 3)}
 
 
-def build_actions(route_shapes, profiles, observations, bbox, site_point, project, params):
+def build_actions(route_shapes, profiles, observations, bbox, site_point, project, params, hours=HOURS):
     raw_times, _ = observations
     actions, terminals = [], defaultdict(list)
     site_x, site_y = project.transform(*site_point)
@@ -204,7 +207,7 @@ def build_actions(route_shapes, profiles, observations, bbox, site_point, projec
                     exclusions["missing_directed_link_id"] += 1
                     continue
                 times = {}
-                for hour in ("07", "08"):
+                for hour in hours:
                     time_total, measured = 0, 0
                     for key in keys:
                         value = raw_times.get((route, *key, hour))
@@ -225,7 +228,7 @@ def build_actions(route_shapes, profiles, observations, bbox, site_point, projec
     return actions, dict(terminals), exclusions
 
 
-def collapse_shared_actions(actions):
+def collapse_shared_actions(actions, hours=HOURS):
     groups = defaultdict(list)
     for row in actions:
         groups[row["from_stop_id"], row["to_stop_id"], tuple(row["link_path"])].append(row)
@@ -235,7 +238,7 @@ def collapse_shared_actions(actions):
         output = dict(canonical)
         output["evidence_action_ids"] = [row["id"] for row in rows]
         output["times"] = {}
-        for hour in ("07", "08"):
+        for hour in hours:
             observations = [row["times"][hour] for row in rows]
             best = min(observations, key=lambda x: x["modeled_legs"] /
                        (x["observed_legs"] + x["modeled_legs"]))

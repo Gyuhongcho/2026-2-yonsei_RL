@@ -1,6 +1,6 @@
 """Passenger time model and route-score checks for the common experiment input."""
-from collections import Counter, defaultdict, deque
-from math import dist, inf, isfinite
+from collections import Counter, defaultdict
+from math import inf, isfinite
 from statistics import mean, median
 
 import networkx as nx
@@ -201,50 +201,3 @@ def score(witness, baseline, project, grid_base, grid_project, params):
             "improved_trips": round(improved, 6), "total_trips": round(total, 6),
             "max_modeled_od_time_saving_min": round(max_saving, 6),
             "baseline_access_min": round(base, 6), "with_route_access_min": round(proposed, 6)}
-
-
-def accepted_route_examples(actions, terminals, coverage, params, limit=8):
-    """Find a few feasibility witnesses for data validation. No scoring or learning."""
-    by_entry = defaultdict(list)
-    for action in actions:
-        by_entry[action["from_stop_id"], action["entry_link"]].append(action)
-    start_keys, end_keys = set(), set()
-    for stop, rows in terminals.items():
-        for row in rows:
-            key = stop, row["link_id"]
-            if row["site_distance_m"] <= params["start_radius_m"]:
-                start_keys.add(key)
-            if "published_turnaround" in row["kinds"]:
-                end_keys.add(key)
-    queue = deque()
-    for key in sorted(start_keys):
-        for action in by_entry[key]:
-            queue.append([action])
-    accepted = []
-    examined = 0
-    required = set().union(*map(set, coverage.values()))
-    if len(required) < 2:
-        return accepted, examined
-    while queue and examined < params["witness_search_max_paths"] and len(accepted) < limit:
-        path = queue.popleft()
-        examined += 1
-        last = path[-1]
-        ordered = [path[0]["from_stop_id"], *[p["to_stop_id"] for p in path]]
-        if len(ordered) != len(set(ordered)):
-            continue
-        distance = sum(p["length_m"] for p in path)
-        elapsed = {h: sum(p["times"][h]["ride_min"] for p in path)
-                    + len(ordered) * params["new_stop_dwell_min"] for h in HOURS}
-        if (distance > params["route_distance_limit_m"] or max(elapsed.values()) > params["route_time_limit_min"]
-                or len(ordered) > params["route_stop_count_limit"]):
-            continue
-        covered = set().union(*(coverage[stop] for stop in ordered))
-        end_key = last["to_stop_id"], last["exit_link"]
-        if end_key in end_keys and covered == required:
-            accepted.append({"action_ids": [p["id"] for p in path], "stop_ids": ordered,
-                             "distance_m": round(distance, 2), "minutes_by_hour": elapsed})
-        for option in by_entry[end_key]:
-            if option["to_stop_id"] not in ordered and dist(
-                    last["line_endpoints_metric"][-1], option["line_endpoints_metric"][0]) <= params["transition_max_gap_m"]:
-                queue.append([*path, option])
-    return accepted, examined

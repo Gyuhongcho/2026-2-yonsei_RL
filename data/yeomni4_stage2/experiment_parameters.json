@@ -39,6 +39,5 @@
   "od_minimum_time_improvement_min": 2,
   "accessibility_time_cap_min": 60,
   "start_radius_m": 1500,
-  "witness_search_max_paths": 50000,
   "fallback_rail_wait_min": 3
 }
