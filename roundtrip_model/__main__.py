@@ -137,15 +137,29 @@ def main():
     parser.add_argument("--beam-widths", nargs="+", type=positive, default=[8, 16])
     parser.add_argument("--epsilons", nargs="+", type=float, default=[.15, .35])
     parser.add_argument("--seeds", nargs="+", type=int, default=[42, 43, 44])
-    parser.add_argument("--terminal-pair", nargs=4, metavar="STOP_ID",
-                        help="Fix site departure, site arrival, outer arrival and outer departure for both methods")
+    terminal = parser.add_mutually_exclusive_group()
+    terminal.add_argument("--terminal-pair", nargs=4, metavar="STOP_ID",
+                          help="Fix site departure, site arrival, outer arrival and outer departure for both methods")
+    terminal.add_argument("--terminal-profile", type=Path,
+                          help="JSON with the four directional IDs and operating evidence")
     parser.add_argument("--smoke-days", type=positive, help="Limit each split for diagnostics only")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if any(not 0 <= epsilon <= 1 for epsilon in args.epsilons):
         parser.error("epsilons must be between zero and one")
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    if args.terminal_pair is not None:
+    profile = None
+    if args.terminal_profile:
+        profile = json.loads(args.terminal_profile.read_text(encoding="utf-8"))
+        if not isinstance(profile, dict):
+            parser.error("terminal profile must be a JSON object")
+        pair = profile.get("terminal_pair")
+        if (profile.get("schema") != "yeomni4-fixed-terminal-pair-v1"
+                or not isinstance(pair, list) or len(pair) != 4
+                or any(not isinstance(stop, str) or not stop for stop in pair)):
+            parser.error("terminal profile must contain four directional stop IDs")
+        config["fixed_terminal_pair"] = pair
+    elif args.terminal_pair is not None:
         config["fixed_terminal_pair"] = args.terminal_pair
     env = load_network(config)
     print(f"{len(env.roads.edges)} directed edges, {len(env.roads.stops)} stops, "
@@ -155,6 +169,8 @@ def main():
     validation = data.evaluator("validation")
     results = {"config": config, "smoke_days": args.smoke_days, "budget": args.budget,
                "method_results": {}, "dated_layers": {k: len(v) for k, v in data.fixed.items()}}
+    if profile is not None:
+        results["terminal_profile"] = profile
     winners = {}
     for method, options in (("beam", args.beam_widths), ("rl", args.epsilons)):
         runs = {}
@@ -167,6 +183,7 @@ def main():
                     budget, stats = monte_carlo(env, train, args.budget, args.episodes, option, seed)
                 state = budget.best[1] if budget.best else None
                 row = {"seed": seed, **stats, "completed_evaluations": budget.used,
+                       "unique_completed_routes": budget.unique_count,
                        "best_score_by_evaluation": budget.trace,
                        "train": budget.best[0] if state else None,
                        "validation": validation.score(state) if state else None}

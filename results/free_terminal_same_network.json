@@ -1,0 +1,2716 @@
+{
+  "config": {
+    "bbox": [
+      126.934,
+      37.54,
+      126.961,
+      37.566
+    ],
+    "boundary_supplement": "roundtrip/idae_bugo_osm.json",
+    "road_classes": [
+      "trunk",
+      "trunk_link",
+      "primary",
+      "primary_link",
+      "secondary",
+      "secondary_link",
+      "tertiary",
+      "tertiary_link",
+      "residential",
+      "unclassified",
+      "living_street",
+      "busway",
+      "service"
+    ],
+    "service_types": [
+      "busway",
+      "bus"
+    ],
+    "allow_u_turn": false,
+    "stop_match_m": 45,
+    "terminal_pair_radius_m": 120,
+    "turnaround_m": 850,
+    "turnaround_min": 5,
+    "new_bus_speed_kmh": 15,
+    "baseline_bus_fallback_kmh": 14.335,
+    "headway_min": 8,
+    "dwell_min": 0.3,
+    "walk_mpm": 72,
+    "service_walk_min": 5,
+    "spacing_min_m": 80,
+    "spacing_max_m": 850,
+    "leg_distance_m": 5000,
+    "leg_time_min": 35,
+    "stop_limit": 16,
+    "roundtrip_min": 80,
+    "households": 1120,
+    "occupancy": 0.9,
+    "trip_rate_factor": 1,
+    "od_threshold_min": 2,
+    "access_cap_min": 60
+  },
+  "smoke_days": null,
+  "budget": 12,
+  "method_results": {
+    "beam": {
+      "selected_setting": 8,
+      "selection": {
+        "8": [
+          {
+            "seed": 42,
+            "expanded": 50,
+            "partial": 11802,
+            "seconds": 47.01043299999999,
+            "completed_evaluations": 12,
+            "unique_completed_routes": 12,
+            "best_score_by_evaluation": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "train": {
+              "score": 0.0,
+              "od_score": 0.0,
+              "access_score": 0.0,
+              "morning": {
+                "improved_trips": 0.0,
+                "trips": 4966.294135990917,
+                "minutes_saved": 0.0,
+                "access_base": 595.7229122603796,
+                "access_new": 595.7229122603796,
+                "od_score": 0.0,
+                "access_score": 0.0
+              },
+              "evening": {
+                "improved_trips": 0.0,
+                "trips": 6050.934435153835,
+                "minutes_saved": 0.0,
+                "access_base": 596.7184767160476,
+                "access_new": 596.7184767160476,
+                "od_score": 0.0,
+                "access_score": 0.0
+              }
+            },
+            "validation": {
+              "score": 0.0,
+              "od_score": 0.0,
+              "access_score": 0.0,
+              "morning": {
+                "improved_trips": 0.0,
+                "trips": 1203.8051642348698,
+                "minutes_saved": 0.0,
+                "access_base": 141.9636223230595,
+                "access_new": 141.9636223230595,
+                "od_score": 0.0,
+                "access_score": 0.0
+              },
+              "evening": {
+                "improved_trips": 0.0,
+                "trips": 1371.0252828043065,
+                "minutes_saved": 0.0,
+                "access_base": 142.12667458755317,
+                "access_new": 142.12667458755317,
+                "od_score": 0.0,
+                "access_score": 0.0
+              }
+            }
+          },
+          {
+            "seed": 43,
+            "expanded": 50,
+            "partial": 11795,
+            "seconds": 12.723647374999999,
+            "completed_evaluations": 12,
+            "unique_completed_routes": 12,
+            "best_score_by_evaluation": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "train": {
+              "score": 0.0,
+              "od_score": 0.0,
+              "access_score": 0.0,
+              "morning": {
+                "improved_trips": 0.0,
+                "trips": 4966.294135990917,
+                "minutes_saved": 0.0,
+                "access_base": 595.7229122603796,
+                "access_new": 595.7229122603796,
+                "od_score": 0.0,
+                "access_score": 0.0
+              },
+              "evening": {
+                "improved_trips": 0.0,
+                "trips": 6050.934435153835,
+                "minutes_saved": 0.0,
+                "access_base": 596.7184767160476,
+                "access_new": 596.7184767160476,
+                "od_score": 0.0,
+                "access_score": 0.0
+              }
+            },
+            "validation": {
+              "score": 0.0,
+              "od_score": 0.0,
+              "access_score": 0.0,
+              "morning": {
+                "improved_trips": 0.0,
+                "trips": 1203.8051642348698,
+                "minutes_saved": 0.0,
+                "access_base": 141.9636223230595,
+                "access_new": 141.9636223230595,
+                "od_score": 0.0,
+                "access_score": 0.0
+              },
+              "evening": {
+                "improved_trips": 0.0,
+                "trips": 1371.0252828043065,
+                "minutes_saved": 0.0,
+                "access_base": 142.12667458755317,
+                "access_new": 142.12667458755317,
+                "od_score": 0.0,
+                "access_score": 0.0
+              }
+            }
+          },
+          {
+            "seed": 44,
+            "expanded": 50,
+            "partial": 11802,
+            "seconds": 8.450616624999995,
+            "completed_evaluations": 12,
+            "unique_completed_routes": 12,
+            "best_score_by_evaluation": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "train": {
+              "score": 0.0,
+              "od_score": 0.0,
+              "access_score": 0.0,
+              "morning": {
+                "improved_trips": 0.0,
+                "trips": 4966.294135990917,
+                "minutes_saved": 0.0,
+                "access_base": 595.7229122603796,
+                "access_new": 595.7229122603796,
+                "od_score": 0.0,
+                "access_score": 0.0
+              },
+              "evening": {
+                "improved_trips": 0.0,
+                "trips": 6050.934435153835,
+                "minutes_saved": 0.0,
+                "access_base": 596.7184767160476,
+                "access_new": 596.7184767160476,
+                "od_score": 0.0,
+                "access_score": 0.0
+              }
+            },
+            "validation": {
+              "score": 0.0,
+              "od_score": 0.0,
+              "access_score": 0.0,
+              "morning": {
+                "improved_trips": 0.0,
+                "trips": 1203.8051642348698,
+                "minutes_saved": 0.0,
+                "access_base": 141.9636223230595,
+                "access_new": 141.9636223230595,
+                "od_score": 0.0,
+                "access_score": 0.0
+              },
+              "evening": {
+                "improved_trips": 0.0,
+                "trips": 1371.0252828043065,
+                "minutes_saved": 0.0,
+                "access_base": 142.12667458755317,
+                "access_new": 142.12667458755317,
+                "od_score": 0.0,
+                "access_score": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "feasible_run_rate": 1.0,
+      "final": [
+        {
+          "seed": 42,
+          "test": {
+            "score": 0.0,
+            "od_score": 0.0,
+            "access_score": 0.0,
+            "morning": {
+              "improved_trips": 0.0,
+              "trips": 2145.999524603927,
+              "minutes_saved": 0.0,
+              "access_base": 255.6170066028018,
+              "access_new": 255.6170066028018,
+              "od_score": 0.0,
+              "access_score": 0.0
+            },
+            "evening": {
+              "improved_trips": 0.0,
+              "trips": 2649.130640354584,
+              "minutes_saved": 0.0,
+              "access_base": 284.08460001401716,
+              "access_new": 284.08460001401716,
+              "od_score": 0.0,
+              "access_score": 0.0
+            }
+          },
+          "test_including_oct27_morning": {
+            "score": 0.0,
+            "od_score": 0.0,
+            "access_score": 0.0,
+            "morning": {
+              "improved_trips": 0.0,
+              "trips": 2335.4713740020316,
+              "minutes_saved": 0.0,
+              "access_base": 284.0478462944706,
+              "access_new": 284.0478462944706,
+              "od_score": 0.0,
+              "access_score": 0.0
+            },
+            "evening": {
+              "improved_trips": 0.0,
+              "trips": 2649.130640354584,
+              "minutes_saved": 0.0,
+              "access_base": 284.08460001401716,
+              "access_new": 284.08460001401716,
+              "od_score": 0.0,
+              "access_score": 0.0
+            }
+          },
+          "route": {
+            "directions": [
+              {
+                "stops": [
+                  {
+                    "id": "224132969:2:reverse:22.767",
+                    "wgs84": [
+                      126.94663118813632,
+                      37.55632117453204
+                    ],
+                    "proposal": true
+                  },
+                  {
+                    "id": "112000433:1130003102",
+                    "wgs84": [
+                      126.9407880306,
+                      37.5565096313
+                    ],
+                    "proposal": false
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "224132969:2:reverse",
+                      "224132969:1:reverse",
+                      "224132969:0:reverse",
+                      "327202467:1:reverse",
+                      "327202467:0:reverse",
+                      "1006160940:0:reverse",
+                      "1006160939:0:forward",
+                      "1006160939:1:forward",
+                      "1006160939:2:forward",
+                      "1495371415:0:forward",
+                      "1495371415:1:forward",
+                      "1006160941:0:forward",
+                      "1006160941:1:forward",
+                      "1006160941:2:forward",
+                      "1006160941:3:forward",
+                      "1006160941:4:forward",
+                      "1006160941:5:forward"
+                    ],
+                    "meters": 579.0233521746073,
+                    "minutes": 2.3160934086984293
+                  }
+                ],
+                "minutes": 2.916093408698429
+              },
+              {
+                "stops": [
+                  {
+                    "id": "113000419:1130003202",
+                    "wgs84": [
+                      126.940153403,
+                      37.5561071246
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "224132969:2:forward:11.479",
+                    "wgs84": [
+                      126.94663118813632,
+                      37.55632117453204
+                    ],
+                    "proposal": true
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "1441657826:2:forward",
+                      "1441657826:3:forward",
+                      "1441657826:4:forward",
+                      "1441657826:5:forward",
+                      "1006160943:8:forward",
+                      "1006160943:9:forward",
+                      "1006160943:10:forward",
+                      "1006160943:11:forward",
+                      "1006160938:0:forward",
+                      "1006160938:1:forward",
+                      "1006160938:2:forward",
+                      "912620996:0:forward",
+                      "912620996:1:forward",
+                      "912620996:2:forward",
+                      "912620996:3:forward",
+                      "327202467:1:forward",
+                      "224132969:0:forward",
+                      "224132969:1:forward",
+                      "224132969:2:forward"
+                    ],
+                    "meters": 606.5111671441676,
+                    "minutes": 2.4260446685766706
+                  }
+                ],
+                "minutes": 3.02604466857667
+              }
+            ],
+            "turnarounds": [
+              {
+                "osm_edges": [
+                  "1006160941:5:forward",
+                  "1006160941:6:forward",
+                  "1006160941:7:forward",
+                  "1006160941:8:forward",
+                  "1006160941:9:forward",
+                  "1006160947:0:forward",
+                  "1006160947:1:forward",
+                  "1006160947:2:forward",
+                  "1006160947:3:forward",
+                  "1085285458:0:forward",
+                  "1085285458:1:forward",
+                  "1085285460:0:forward",
+                  "1494588877:0:forward",
+                  "1494588877:1:forward",
+                  "1494588880:0:forward",
+                  "1006160950:0:forward",
+                  "1006160943:0:forward",
+                  "1006160943:1:forward",
+                  "1006160943:2:forward",
+                  "1006160943:3:forward",
+                  "1441657826:0:forward",
+                  "1441657826:1:forward",
+                  "1441657826:2:forward"
+                ],
+                "meters": 731.5725115599629,
+                "minutes": 2.926290046239852
+              },
+              {
+                "osm_edges": [
+                  "224132969:2:forward",
+                  "224132969:3:forward",
+                  "224132969:4:forward",
+                  "224132969:5:forward",
+                  "224132969:6:forward",
+                  "224132969:7:forward",
+                  "463957106:0:reverse",
+                  "1420914936:1:reverse",
+                  "1420914936:0:reverse",
+                  "328333587:3:reverse",
+                  "328333587:2:reverse",
+                  "328333587:1:reverse",
+                  "328333587:0:reverse",
+                  "224132969:6:reverse",
+                  "224132969:5:reverse",
+                  "224132969:4:reverse",
+                  "224132969:3:reverse",
+                  "224132969:2:reverse"
+                ],
+                "meters": 507.5065203187709,
+                "minutes": 2.030026081275084
+              }
+            ]
+          }
+        },
+        {
+          "seed": 43,
+          "test": {
+            "score": 0.0,
+            "od_score": 0.0,
+            "access_score": 0.0,
+            "morning": {
+              "improved_trips": 0.0,
+              "trips": 2145.999524603927,
+              "minutes_saved": 0.0,
+              "access_base": 255.6170066028018,
+              "access_new": 255.6170066028018,
+              "od_score": 0.0,
+              "access_score": 0.0
+            },
+            "evening": {
+              "improved_trips": 0.0,
+              "trips": 2649.130640354584,
+              "minutes_saved": 0.0,
+              "access_base": 284.08460001401716,
+              "access_new": 284.08460001401716,
+              "od_score": 0.0,
+              "access_score": 0.0
+            }
+          },
+          "test_including_oct27_morning": {
+            "score": 0.0,
+            "od_score": 0.0,
+            "access_score": 0.0,
+            "morning": {
+              "improved_trips": 0.0,
+              "trips": 2335.4713740020316,
+              "minutes_saved": 0.0,
+              "access_base": 284.0478462944706,
+              "access_new": 284.0478462944706,
+              "od_score": 0.0,
+              "access_score": 0.0
+            },
+            "evening": {
+              "improved_trips": 0.0,
+              "trips": 2649.130640354584,
+              "minutes_saved": 0.0,
+              "access_base": 284.08460001401716,
+              "access_new": 284.08460001401716,
+              "od_score": 0.0,
+              "access_score": 0.0
+            }
+          },
+          "route": {
+            "directions": [
+              {
+                "stops": [
+                  {
+                    "id": "224132969:2:reverse:22.767",
+                    "wgs84": [
+                      126.94663118813632,
+                      37.55632117453204
+                    ],
+                    "proposal": true
+                  },
+                  {
+                    "id": "112000433:1130003102",
+                    "wgs84": [
+                      126.9407880306,
+                      37.5565096313
+                    ],
+                    "proposal": false
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "224132969:2:reverse",
+                      "224132969:1:reverse",
+                      "224132969:0:reverse",
+                      "327202467:1:reverse",
+                      "327202467:0:reverse",
+                      "1006160940:0:reverse",
+                      "1006160939:0:forward",
+                      "1006160939:1:forward",
+                      "1006160939:2:forward",
+                      "1495371415:0:forward",
+                      "1495371415:1:forward",
+                      "1006160941:0:forward",
+                      "1006160941:1:forward",
+                      "1006160941:2:forward",
+                      "1006160941:3:forward",
+                      "1006160941:4:forward",
+                      "1006160941:5:forward"
+                    ],
+                    "meters": 579.0233521746073,
+                    "minutes": 2.3160934086984293
+                  }
+                ],
+                "minutes": 2.916093408698429
+              },
+              {
+                "stops": [
+                  {
+                    "id": "113000419:1130003202",
+                    "wgs84": [
+                      126.940153403,
+                      37.5561071246
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "224132969:2:forward:11.479",
+                    "wgs84": [
+                      126.94663118813632,
+                      37.55632117453204
+                    ],
+                    "proposal": true
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "1441657826:2:forward",
+                      "1441657826:3:forward",
+                      "1441657826:4:forward",
+                      "1441657826:5:forward",
+                      "1006160943:8:forward",
+                      "1006160943:9:forward",
+                      "1006160943:10:forward",
+                      "1006160943:11:forward",
+                      "1006160938:0:forward",
+                      "1006160938:1:forward",
+                      "1006160938:2:forward",
+                      "912620996:0:forward",
+                      "912620996:1:forward",
+                      "912620996:2:forward",
+                      "912620996:3:forward",
+                      "327202467:1:forward",
+                      "224132969:0:forward",
+                      "224132969:1:forward",
+                      "224132969:2:forward"
+                    ],
+                    "meters": 606.5111671441676,
+                    "minutes": 2.4260446685766706
+                  }
+                ],
+                "minutes": 3.02604466857667
+              }
+            ],
+            "turnarounds": [
+              {
+                "osm_edges": [
+                  "1006160941:5:forward",
+                  "1006160941:6:forward",
+                  "1006160941:7:forward",
+                  "1006160941:8:forward",
+                  "1006160941:9:forward",
+                  "1006160947:0:forward",
+                  "1006160947:1:forward",
+                  "1006160947:2:forward",
+                  "1006160947:3:forward",
+                  "1085285458:0:forward",
+                  "1085285458:1:forward",
+                  "1085285460:0:forward",
+                  "1494588877:0:forward",
+                  "1494588877:1:forward",
+                  "1494588880:0:forward",
+                  "1006160950:0:forward",
+                  "1006160943:0:forward",
+                  "1006160943:1:forward",
+                  "1006160943:2:forward",
+                  "1006160943:3:forward",
+                  "1441657826:0:forward",
+                  "1441657826:1:forward",
+                  "1441657826:2:forward"
+                ],
+                "meters": 731.5725115599629,
+                "minutes": 2.926290046239852
+              },
+              {
+                "osm_edges": [
+                  "224132969:2:forward",
+                  "224132969:3:forward",
+                  "224132969:4:forward",
+                  "224132969:5:forward",
+                  "224132969:6:forward",
+                  "224132969:7:forward",
+                  "463957106:0:reverse",
+                  "1420914936:1:reverse",
+                  "1420914936:0:reverse",
+                  "328333587:3:reverse",
+                  "328333587:2:reverse",
+                  "328333587:1:reverse",
+                  "328333587:0:reverse",
+                  "224132969:6:reverse",
+                  "224132969:5:reverse",
+                  "224132969:4:reverse",
+                  "224132969:3:reverse",
+                  "224132969:2:reverse"
+                ],
+                "meters": 507.5065203187709,
+                "minutes": 2.030026081275084
+              }
+            ]
+          }
+        },
+        {
+          "seed": 44,
+          "test": {
+            "score": 0.0,
+            "od_score": 0.0,
+            "access_score": 0.0,
+            "morning": {
+              "improved_trips": 0.0,
+              "trips": 2145.999524603927,
+              "minutes_saved": 0.0,
+              "access_base": 255.6170066028018,
+              "access_new": 255.6170066028018,
+              "od_score": 0.0,
+              "access_score": 0.0
+            },
+            "evening": {
+              "improved_trips": 0.0,
+              "trips": 2649.130640354584,
+              "minutes_saved": 0.0,
+              "access_base": 284.08460001401716,
+              "access_new": 284.08460001401716,
+              "od_score": 0.0,
+              "access_score": 0.0
+            }
+          },
+          "test_including_oct27_morning": {
+            "score": 0.0,
+            "od_score": 0.0,
+            "access_score": 0.0,
+            "morning": {
+              "improved_trips": 0.0,
+              "trips": 2335.4713740020316,
+              "minutes_saved": 0.0,
+              "access_base": 284.0478462944706,
+              "access_new": 284.0478462944706,
+              "od_score": 0.0,
+              "access_score": 0.0
+            },
+            "evening": {
+              "improved_trips": 0.0,
+              "trips": 2649.130640354584,
+              "minutes_saved": 0.0,
+              "access_base": 284.08460001401716,
+              "access_new": 284.08460001401716,
+              "od_score": 0.0,
+              "access_score": 0.0
+            }
+          },
+          "route": {
+            "directions": [
+              {
+                "stops": [
+                  {
+                    "id": "224132969:2:reverse:22.767",
+                    "wgs84": [
+                      126.94663118813632,
+                      37.55632117453204
+                    ],
+                    "proposal": true
+                  },
+                  {
+                    "id": "112000433:1130003102",
+                    "wgs84": [
+                      126.9407880306,
+                      37.5565096313
+                    ],
+                    "proposal": false
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "224132969:2:reverse",
+                      "224132969:1:reverse",
+                      "224132969:0:reverse",
+                      "327202467:1:reverse",
+                      "327202467:0:reverse",
+                      "1006160940:0:reverse",
+                      "1006160939:0:forward",
+                      "1006160939:1:forward",
+                      "1006160939:2:forward",
+                      "1495371415:0:forward",
+                      "1495371415:1:forward",
+                      "1006160941:0:forward",
+                      "1006160941:1:forward",
+                      "1006160941:2:forward",
+                      "1006160941:3:forward",
+                      "1006160941:4:forward",
+                      "1006160941:5:forward"
+                    ],
+                    "meters": 579.0233521746073,
+                    "minutes": 2.3160934086984293
+                  }
+                ],
+                "minutes": 2.916093408698429
+              },
+              {
+                "stops": [
+                  {
+                    "id": "113000419:1130003202",
+                    "wgs84": [
+                      126.940153403,
+                      37.5561071246
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "224132969:2:forward:11.479",
+                    "wgs84": [
+                      126.94663118813632,
+                      37.55632117453204
+                    ],
+                    "proposal": true
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "1441657826:2:forward",
+                      "1441657826:3:forward",
+                      "1441657826:4:forward",
+                      "1441657826:5:forward",
+                      "1006160943:8:forward",
+                      "1006160943:9:forward",
+                      "1006160943:10:forward",
+                      "1006160943:11:forward",
+                      "1006160938:0:forward",
+                      "1006160938:1:forward",
+                      "1006160938:2:forward",
+                      "912620996:0:forward",
+                      "912620996:1:forward",
+                      "912620996:2:forward",
+                      "912620996:3:forward",
+                      "327202467:1:forward",
+                      "224132969:0:forward",
+                      "224132969:1:forward",
+                      "224132969:2:forward"
+                    ],
+                    "meters": 606.5111671441676,
+                    "minutes": 2.4260446685766706
+                  }
+                ],
+                "minutes": 3.02604466857667
+              }
+            ],
+            "turnarounds": [
+              {
+                "osm_edges": [
+                  "1006160941:5:forward",
+                  "1006160941:6:forward",
+                  "1006160941:7:forward",
+                  "1006160941:8:forward",
+                  "1006160941:9:forward",
+                  "1006160947:0:forward",
+                  "1006160947:1:forward",
+                  "1006160947:2:forward",
+                  "1006160947:3:forward",
+                  "1085285458:0:forward",
+                  "1085285458:1:forward",
+                  "1085285460:0:forward",
+                  "1494588877:0:forward",
+                  "1494588877:1:forward",
+                  "1494588880:0:forward",
+                  "1006160950:0:forward",
+                  "1006160943:0:forward",
+                  "1006160943:1:forward",
+                  "1006160943:2:forward",
+                  "1006160943:3:forward",
+                  "1441657826:0:forward",
+                  "1441657826:1:forward",
+                  "1441657826:2:forward"
+                ],
+                "meters": 731.5725115599629,
+                "minutes": 2.926290046239852
+              },
+              {
+                "osm_edges": [
+                  "224132969:2:forward",
+                  "224132969:3:forward",
+                  "224132969:4:forward",
+                  "224132969:5:forward",
+                  "224132969:6:forward",
+                  "224132969:7:forward",
+                  "463957106:0:reverse",
+                  "1420914936:1:reverse",
+                  "1420914936:0:reverse",
+                  "328333587:3:reverse",
+                  "328333587:2:reverse",
+                  "328333587:1:reverse",
+                  "328333587:0:reverse",
+                  "224132969:6:reverse",
+                  "224132969:5:reverse",
+                  "224132969:4:reverse",
+                  "224132969:3:reverse",
+                  "224132969:2:reverse"
+                ],
+                "meters": 507.5065203187709,
+                "minutes": 2.030026081275084
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "rl": {
+      "selected_setting": 0.35,
+      "selection": {
+        "0.35": [
+          {
+            "seed": 42,
+            "episodes": 18,
+            "expanded": 222,
+            "successful": 12,
+            "seconds": 46.826915916999994,
+            "completed_evaluations": 12,
+            "unique_completed_routes": 12,
+            "best_score_by_evaluation": [
+              0.0,
+              0.0002387610100784924,
+              0.0002387610100784924,
+              0.0002387610100784924,
+              0.0002387610100784924,
+              0.0002387610100784924,
+              0.0002387610100784924,
+              1.501760811058889,
+              1.501760811058889,
+              1.501760811058889,
+              1.501760811058889,
+              2.519712226192127
+            ],
+            "train": {
+              "score": 2.519712226192127,
+              "od_score": 4.946701284793782,
+              "access_score": 0.09272316759047157,
+              "morning": {
+                "improved_trips": 544.9893872774851,
+                "trips": 4966.294135990917,
+                "minutes_saved": 2275.9353255292226,
+                "access_base": 595.7229122603796,
+                "access_new": 595.7229122603796,
+                "od_score": 10.973763783500596,
+                "access_score": 0.0
+              },
+              "evening": {
+                "improved_trips": 0.0,
+                "trips": 6050.934435153835,
+                "minutes_saved": 0.0,
+                "access_base": 596.7184767160476,
+                "access_new": 595.6118841696301,
+                "od_score": 0.0,
+                "access_score": 0.18544633518094314
+              }
+            },
+            "validation": {
+              "score": 2.5607272336910754,
+              "od_score": 5.028764472144337,
+              "access_score": 0.09268999523781381,
+              "morning": {
+                "improved_trips": 129.4821587386613,
+                "trips": 1203.8051642348698,
+                "minutes_saved": 576.2029297435364,
+                "access_base": 141.9636223230595,
+                "access_new": 141.9636223230595,
+                "od_score": 10.756072708905453,
+                "access_score": 0.0
+              },
+              "evening": {
+                "improved_trips": 0.0,
+                "trips": 1371.0252828043065,
+                "minutes_saved": 0.0,
+                "access_base": 142.12667458755317,
+                "access_new": 141.86320017173944,
+                "od_score": 0.0,
+                "access_score": 0.18537999047562762
+              }
+            }
+          },
+          {
+            "seed": 43,
+            "episodes": 20,
+            "expanded": 235,
+            "successful": 12,
+            "seconds": 40.365347208,
+            "completed_evaluations": 12,
+            "unique_completed_routes": 12,
+            "best_score_by_evaluation": [
+              0.0,
+              0.0,
+              0.0,
+              0.13867587302862416,
+              1.8151452351156114,
+              1.8151452351156114,
+              1.8151452351156114,
+              1.8151452351156114,
+              1.8151452351156114,
+              1.8151452351156114,
+              1.8151452351156114,
+              1.878963156008202
+            ],
+            "train": {
+              "score": 1.878963156008202,
+              "od_score": 3.606075403337144,
+              "access_score": 0.1518509086792602,
+              "morning": {
+                "improved_trips": 0.15517684021870598,
+                "trips": 4966.294135990917,
+                "minutes_saved": 6.76105466710094,
+                "access_base": 595.7229122603796,
+                "access_new": 593.9136909494238,
+                "od_score": 0.0031246002747629,
+                "access_score": 0.3037018173585204
+              },
+              "evening": {
+                "improved_trips": 397.1343927932644,
+                "trips": 6050.934435153835,
+                "minutes_saved": 2082.2711774805507,
+                "access_base": 596.7184767160476,
+                "access_new": 596.7184767160476,
+                "od_score": 6.563191140959172,
+                "access_score": 0.0
+              }
+            },
+            "validation": {
+              "score": 1.715926926866853,
+              "od_score": 3.2801364729885445,
+              "access_score": 0.1517173807451618,
+              "morning": {
+                "improved_trips": 0.0,
+                "trips": 1203.8051642348698,
+                "minutes_saved": 1.6806122388180755,
+                "access_base": 141.9636223230595,
+                "access_new": 141.5328553442605,
+                "od_score": 0.0,
+                "access_score": 0.3034347614903236
+              },
+              "evening": {
+                "improved_trips": 84.45795261094601,
+                "trips": 1371.0252828043065,
+                "minutes_saved": 468.7466656113777,
+                "access_base": 142.12667458755317,
+                "access_new": 142.12667458755317,
+                "od_score": 6.160203875904828,
+                "access_score": 0.0
+              }
+            }
+          },
+          {
+            "seed": 44,
+            "episodes": 19,
+            "expanded": 221,
+            "successful": 12,
+            "seconds": 37.05788041700001,
+            "completed_evaluations": 12,
+            "unique_completed_routes": 12,
+            "best_score_by_evaluation": [
+              1.5277535642370512,
+              2.694481782032506,
+              2.694481782032506,
+              2.694481782032506,
+              2.694481782032506,
+              2.694481782032506,
+              2.694481782032506,
+              2.694481782032506,
+              2.694481782032506,
+              2.694481782032506,
+              2.694481782032506,
+              2.694481782032506
+            ],
+            "train": {
+              "score": 2.694481782032506,
+              "od_score": 5.388963564065012,
+              "access_score": 0.0,
+              "morning": {
+                "improved_trips": 196.5800406754866,
+                "trips": 4966.294135990917,
+                "minutes_saved": 1224.9610397743418,
+                "access_base": 595.7229122603796,
+                "access_new": 595.7229122603796,
+                "od_score": 3.9582842919202825,
+                "access_score": 0.0
+              },
+              "evening": {
+                "improved_trips": 397.1343927932644,
+                "trips": 6050.934435153835,
+                "minutes_saved": 2409.7281511476967,
+                "access_base": 596.7184767160476,
+                "access_new": 596.7184767160476,
+                "od_score": 6.563191140959172,
+                "access_score": 0.0
+              }
+            },
+            "validation": {
+              "score": 2.6384093221969005,
+              "od_score": 5.276818644393801,
+              "access_score": 0.0,
+              "morning": {
+                "improved_trips": 51.411180479945514,
+                "trips": 1203.8051642348698,
+                "minutes_saved": 312.1536751394285,
+                "access_base": 141.9636223230595,
+                "access_new": 141.9636223230595,
+                "od_score": 4.270722705581854,
+                "access_score": 0.0
+              },
+              "evening": {
+                "improved_trips": 84.45795261094601,
+                "trips": 1371.0252828043065,
+                "minutes_saved": 539.6361536267873,
+                "access_base": 142.12667458755317,
+                "access_new": 142.12667458755317,
+                "od_score": 6.160203875904828,
+                "access_score": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "feasible_run_rate": 1.0,
+      "final": [
+        {
+          "seed": 42,
+          "test": {
+            "score": 2.34155089636892,
+            "od_score": 4.590356738693843,
+            "access_score": 0.0927450540439979,
+            "morning": {
+              "improved_trips": 220.11358065631418,
+              "trips": 2145.999524603927,
+              "minutes_saved": 975.2199796157789,
+              "access_base": 255.6170066028018,
+              "access_new": 255.6170066028018,
+              "od_score": 10.256925881516171,
+              "access_score": 0.0
+            },
+            "evening": {
+              "improved_trips": 0.0,
+              "trips": 2649.130640354584,
+              "minutes_saved": 0.0,
+              "access_base": 284.08460001401716,
+              "access_new": 283.5576511823898,
+              "od_score": 0.0,
+              "access_score": 0.1854901080879958
+            }
+          },
+          "test_including_oct27_morning": {
+            "score": 2.4779988133863586,
+            "od_score": 4.86325257272872,
+            "access_score": 0.0927450540439979,
+            "morning": {
+              "improved_trips": 242.4137857034857,
+              "trips": 2335.4713740020316,
+              "minutes_saved": 1066.0458361224169,
+              "access_base": 284.0478462944706,
+              "access_new": 284.0478462944706,
+              "od_score": 10.37965133728395,
+              "access_score": 0.0
+            },
+            "evening": {
+              "improved_trips": 0.0,
+              "trips": 2649.130640354584,
+              "minutes_saved": 0.0,
+              "access_base": 284.08460001401716,
+              "access_new": 283.5576511823898,
+              "od_score": 0.0,
+              "access_score": 0.1854901080879958
+            }
+          },
+          "route": {
+            "directions": [
+              {
+                "stops": [
+                  {
+                    "id": "615438227:7:reverse:0.797",
+                    "wgs84": [
+                      126.94832369483657,
+                      37.55466129860555
+                    ],
+                    "proposal": true
+                  },
+                  {
+                    "id": "113000121:1130014702",
+                    "wgs84": [
+                      126.9439464603,
+                      37.5504951872
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900136:1130010800",
+                    "wgs84": [
+                      126.9417132655,
+                      37.5463896176
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900145:1130009200",
+                    "wgs84": [
+                      126.9355502266,
+                      37.5447473219
+                    ],
+                    "proposal": false
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "615438227:7:reverse",
+                      "615438227:6:reverse",
+                      "615438227:5:reverse",
+                      "615438227:4:reverse",
+                      "615438227:3:reverse",
+                      "615438227:2:reverse",
+                      "615438227:1:reverse",
+                      "615438227:0:reverse",
+                      "463948661:1:reverse",
+                      "463948661:0:reverse",
+                      "327202467:14:forward",
+                      "327202467:15:forward",
+                      "327202467:16:forward",
+                      "327202467:17:forward",
+                      "327202467:18:forward",
+                      "327202467:19:forward",
+                      "327202467:20:forward",
+                      "327202467:21:forward",
+                      "327202467:22:forward",
+                      "327202467:23:forward",
+                      "327202467:24:forward",
+                      "327202467:25:forward",
+                      "327202467:26:forward",
+                      "327202467:27:forward",
+                      "327202467:28:forward",
+                      "327202467:29:forward",
+                      "327202467:30:forward",
+                      "327202467:31:forward"
+                    ],
+                    "meters": 704.4952482686035,
+                    "minutes": 2.817980993074414
+                  },
+                  {
+                    "osm_edges": [
+                      "327202467:31:forward",
+                      "327202467:32:forward",
+                      "327202467:33:forward",
+                      "327202467:34:forward",
+                      "327202467:35:forward",
+                      "327202467:36:forward",
+                      "327202467:37:forward",
+                      "327202467:38:forward",
+                      "327202467:39:forward",
+                      "327202467:40:forward",
+                      "327202467:41:forward",
+                      "327202467:42:forward",
+                      "327202467:43:forward",
+                      "327202467:44:forward",
+                      "1090392343:0:forward",
+                      "220067987:7:reverse",
+                      "220067987:6:reverse",
+                      "1567355868:0:reverse",
+                      "383506884:4:reverse",
+                      "383506884:3:reverse",
+                      "383506884:2:reverse",
+                      "383506884:1:reverse",
+                      "383506884:0:reverse",
+                      "463933488:3:reverse",
+                      "463933488:2:reverse",
+                      "463933488:1:reverse",
+                      "463933488:0:reverse",
+                      "336021853:1:reverse",
+                      "336021853:0:reverse",
+                      "463933487:3:reverse",
+                      "463933487:2:reverse",
+                      "463933487:1:reverse",
+                      "463933487:0:reverse",
+                      "515842287:21:forward"
+                    ],
+                    "meters": 599.0554678202652,
+                    "minutes": 2.396221871281061
+                  },
+                  {
+                    "osm_edges": [
+                      "515842287:21:forward",
+                      "515842287:22:forward",
+                      "515842287:23:forward",
+                      "515842287:24:forward",
+                      "515842287:25:forward",
+                      "515842287:26:forward",
+                      "515842288:25:reverse",
+                      "515842288:24:reverse",
+                      "463919617:17:reverse",
+                      "463919617:16:reverse",
+                      "463919617:15:reverse",
+                      "463919617:14:reverse",
+                      "463919617:13:reverse",
+                      "463919617:12:reverse",
+                      "463919617:11:reverse",
+                      "463919617:10:reverse",
+                      "463919617:9:reverse",
+                      "463919617:8:reverse",
+                      "463919617:7:reverse",
+                      "463919617:6:reverse",
+                      "463919617:5:reverse",
+                      "463919617:4:reverse",
+                      "463919617:3:reverse",
+                      "463919617:2:reverse",
+                      "463919617:1:reverse",
+                      "463919617:0:reverse",
+                      "383522418:1:reverse",
+                      "383522418:0:reverse",
+                      "518036531:6:forward",
+                      "518036531:7:forward",
+                      "383522454:0:forward",
+                      "383522454:1:forward",
+                      "383522454:2:forward",
+                      "383522454:3:forward",
+                      "383522454:4:forward",
+                      "383522454:5:forward",
+                      "383522454:6:forward",
+                      "463920148:3:reverse",
+                      "463920148:2:reverse",
+                      "463920148:1:reverse",
+                      "463920148:0:reverse",
+                      "383522420:4:reverse",
+                      "383522420:3:reverse",
+                      "383522420:2:reverse",
+                      "383522420:1:reverse",
+                      "383522433:0:reverse",
+                      "303728970:13:forward",
+                      "303728970:14:forward",
+                      "303728970:15:forward",
+                      "383522478:3:reverse",
+                      "383522478:2:reverse",
+                      "383522478:1:reverse",
+                      "383522478:0:reverse",
+                      "463917185:5:reverse",
+                      "463917185:4:reverse",
+                      "463917185:3:reverse",
+                      "463917185:2:reverse",
+                      "463917185:1:reverse",
+                      "463917185:0:reverse",
+                      "303728909:0:reverse",
+                      "331322560:32:forward"
+                    ],
+                    "meters": 771.6478248813046,
+                    "minutes": 3.0865912995252183
+                  }
+                ],
+                "minutes": 9.500794163880693
+              },
+              {
+                "stops": [
+                  {
+                    "id": "113900059:1130009100",
+                    "wgs84": [
+                      126.9353844685,
+                      37.5446957205
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900024:1130013403",
+                    "wgs84": [
+                      126.9356035042,
+                      37.5499070227
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900308:1130013404",
+                    "wgs84": [
+                      126.9375706084,
+                      37.5497981454
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900230:1130016201",
+                    "wgs84": [
+                      126.9358956814,
+                      37.5542870566
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113000418:1120000201",
+                    "wgs84": [
+                      126.9444960625,
+                      37.5566543493
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "615438227:11:forward:4.744",
+                    "wgs84": [
+                      126.94886278278946,
+                      37.555215331352514
+                    ],
+                    "proposal": true
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "331322560:32:reverse",
+                      "303728909:0:forward",
+                      "781673885:0:forward",
+                      "781673885:1:forward",
+                      "781673885:2:forward",
+                      "331322560:33:forward",
+                      "331322560:34:forward",
+                      "331322560:35:forward",
+                      "331322560:36:forward",
+                      "331322560:37:forward",
+                      "37397731:9:forward",
+                      "37397731:10:forward",
+                      "37397731:11:forward",
+                      "37397731:12:forward",
+                      "37397731:13:forward",
+                      "37397731:14:forward",
+                      "37397731:15:forward",
+                      "37397731:16:forward",
+                      "37397731:17:forward",
+                      "37397731:18:forward",
+                      "37398503:12:forward"
+                    ],
+                    "meters": 774.3740051989358,
+                    "minutes": 3.0974960207957434
+                  },
+                  {
+                    "osm_edges": [
+                      "37398503:12:forward",
+                      "263481186:0:forward",
+                      "37397731:18:forward",
+                      "37398503:11:reverse",
+                      "37398503:10:reverse",
+                      "37398503:9:reverse",
+                      "524607594:6:reverse",
+                      "524607594:5:reverse",
+                      "524607594:4:reverse",
+                      "524607594:3:reverse",
+                      "524607597:1:reverse",
+                      "524607597:0:reverse",
+                      "237264739:2:reverse",
+                      "237264739:1:reverse",
+                      "237264739:0:reverse",
+                      "37398503:5:forward",
+                      "37398503:6:forward"
+                    ],
+                    "meters": 598.2261063749588,
+                    "minutes": 2.392904425499835
+                  },
+                  {
+                    "osm_edges": [
+                      "37398503:6:forward",
+                      "463977557:0:reverse",
+                      "37397731:23:forward",
+                      "37397731:24:forward",
+                      "37397731:25:forward",
+                      "539402129:0:forward",
+                      "539402129:1:forward",
+                      "224258720:15:reverse",
+                      "224258720:14:reverse",
+                      "224258720:13:reverse",
+                      "224258720:12:reverse",
+                      "224258720:11:reverse",
+                      "224258720:10:reverse",
+                      "224258720:9:reverse",
+                      "224258720:8:reverse",
+                      "224258720:7:reverse",
+                      "468733308:4:reverse",
+                      "468733308:3:reverse",
+                      "468733308:2:reverse",
+                      "468733308:1:reverse",
+                      "468733308:0:reverse",
+                      "444711470:0:forward",
+                      "444711470:1:forward",
+                      "444711470:2:forward",
+                      "444711470:3:forward",
+                      "444711470:4:forward",
+                      "444711470:5:forward",
+                      "444711470:6:forward",
+                      "444711470:7:forward",
+                      "444711470:8:forward",
+                      "444711470:9:forward",
+                      "919212897:10:forward",
+                      "919212897:11:forward"
+                    ],
+                    "meters": 683.7179149779597,
+                    "minutes": 2.734871659911839
+                  },
+                  {
+                    "osm_edges": [
+                      "919212897:11:forward",
+                      "1006160951:0:forward",
+                      "1006160956:0:forward",
+                      "1006160956:1:forward",
+                      "1006160956:2:forward",
+                      "1494588880:0:forward",
+                      "1006160950:0:forward",
+                      "1006160943:0:forward",
+                      "1006160943:1:forward",
+                      "1006160943:2:forward",
+                      "1006160943:3:forward",
+                      "1006160943:4:forward",
+                      "1006160943:5:forward",
+                      "1006160943:6:forward",
+                      "1006160943:7:forward",
+                      "1006160943:8:forward",
+                      "1006160943:9:forward",
+                      "1006160943:10:forward",
+                      "1006160943:11:forward",
+                      "1006160938:0:forward",
+                      "1006160938:1:forward",
+                      "1006160938:2:forward"
+                    ],
+                    "meters": 821.0433791566054,
+                    "minutes": 3.2841735166264217
+                  },
+                  {
+                    "osm_edges": [
+                      "1006160938:2:forward",
+                      "912620996:0:forward",
+                      "912620996:1:forward",
+                      "912620996:2:forward",
+                      "912620996:3:forward",
+                      "327202467:1:forward",
+                      "224132969:0:forward",
+                      "224132969:1:forward",
+                      "224132972:0:forward",
+                      "224132977:0:forward",
+                      "224132977:1:forward",
+                      "224132977:2:forward",
+                      "224132977:3:forward",
+                      "224132977:4:forward",
+                      "224132977:5:forward",
+                      "224132977:6:forward",
+                      "224132977:7:forward",
+                      "224132977:8:forward",
+                      "224132977:9:forward",
+                      "224132977:10:forward",
+                      "224132979:0:forward",
+                      "224132979:1:forward",
+                      "224132979:2:forward",
+                      "224132979:3:forward",
+                      "224132979:4:forward",
+                      "224132979:5:forward",
+                      "1420914934:0:forward",
+                      "1420914934:1:forward",
+                      "1420914934:2:forward",
+                      "615438227:8:forward",
+                      "615438227:9:forward",
+                      "615438227:10:forward",
+                      "615438227:11:forward"
+                    ],
+                    "meters": 613.8787446597862,
+                    "minutes": 2.455514978639145
+                  }
+                ],
+                "minutes": 15.764960601472982
+              }
+            ],
+            "turnarounds": [
+              {
+                "osm_edges": [
+                  "331322560:32:forward",
+                  "781673885:2:reverse",
+                  "781673885:1:reverse",
+                  "781673885:0:reverse",
+                  "463917185:0:forward",
+                  "463917185:1:forward",
+                  "463917185:2:forward",
+                  "463917185:3:forward",
+                  "303728973:1:reverse",
+                  "303728973:0:reverse",
+                  "331322560:31:forward",
+                  "303728909:0:forward",
+                  "781673885:0:forward",
+                  "781673885:1:forward",
+                  "781673885:2:forward",
+                  "331322560:32:reverse"
+                ],
+                "meters": 227.73506926291026,
+                "minutes": 0.910940277051641
+              },
+              {
+                "osm_edges": [
+                  "615438227:11:forward",
+                  "615438227:12:forward",
+                  "615438227:13:forward",
+                  "615438227:14:forward",
+                  "615438227:15:forward",
+                  "1420913675:2:reverse",
+                  "224132969:10:reverse",
+                  "224132969:9:reverse",
+                  "224132969:8:reverse",
+                  "224132969:7:reverse",
+                  "328333587:0:forward",
+                  "328333587:1:forward",
+                  "328333587:2:forward",
+                  "328333587:3:forward",
+                  "224132979:0:forward",
+                  "224132979:1:forward",
+                  "224132979:2:forward",
+                  "224132979:3:forward",
+                  "224132979:4:forward",
+                  "224132979:5:forward",
+                  "1420914934:0:forward",
+                  "1420914934:1:forward",
+                  "1420914934:2:forward",
+                  "615438227:7:reverse"
+                ],
+                "meters": 552.3250749928491,
+                "minutes": 2.2093002999713964
+              }
+            ]
+          }
+        },
+        {
+          "seed": 43,
+          "test": {
+            "score": 1.7430050139770434,
+            "od_score": 3.334341605703339,
+            "access_score": 0.15166842225074792,
+            "morning": {
+              "improved_trips": 0.0,
+              "trips": 2145.999524603927,
+              "minutes_saved": 3.0007316554985928,
+              "access_base": 255.6170066028018,
+              "access_new": 254.8416260409637,
+              "od_score": 0.0,
+              "access_score": 0.30333684450149584
+            },
+            "evening": {
+              "improved_trips": 159.88602013784276,
+              "trips": 2649.130640354584,
+              "minutes_saved": 870.0208734275404,
+              "access_base": 284.08460001401716,
+              "access_new": 284.08460001401716,
+              "od_score": 6.035414701799763,
+              "access_score": 0.0
+            }
+          },
+          "test_including_oct27_morning": {
+            "score": 1.6796257390910532,
+            "od_score": 3.207598513930303,
+            "access_score": 0.15165296425180338,
+            "morning": {
+              "improved_trips": 0.0,
+              "trips": 2335.4713740020316,
+              "minutes_saved": 3.0705745730694245,
+              "access_base": 284.0478462944706,
+              "access_new": 283.1863123368727,
+              "od_score": 0.0,
+              "access_score": 0.30330592850360677
+            },
+            "evening": {
+              "improved_trips": 159.88602013784276,
+              "trips": 2649.130640354584,
+              "minutes_saved": 870.0208734275404,
+              "access_base": 284.08460001401716,
+              "access_new": 284.08460001401716,
+              "od_score": 6.035414701799763,
+              "access_score": 0.0
+            }
+          },
+          "route": {
+            "directions": [
+              {
+                "stops": [
+                  {
+                    "id": "113000117:1130014702",
+                    "wgs84": [
+                      126.9457318695,
+                      37.5559161044
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "224132969:3:reverse:13.106",
+                    "wgs84": [
+                      126.94706344848585,
+                      37.55634577712868
+                    ],
+                    "proposal": true
+                  },
+                  {
+                    "id": "112900125:1130003102",
+                    "wgs84": [
+                      126.9407252016,
+                      37.5564894962
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113000080:1130014901",
+                    "wgs84": [
+                      126.9373153932,
+                      37.5518272757
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900249:1130016101",
+                    "wgs84": [
+                      126.9359751517,
+                      37.5546992456
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900024:1130013403",
+                    "wgs84": [
+                      126.9356035042,
+                      37.5499070227
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900058:1130011500",
+                    "wgs84": [
+                      126.9371834845,
+                      37.5471721489
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900145:1130009200",
+                    "wgs84": [
+                      126.9355502266,
+                      37.5447473219
+                    ],
+                    "proposal": false
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "327202467:5:forward",
+                      "327202467:6:forward",
+                      "327202467:7:forward",
+                      "327202467:8:forward",
+                      "327202468:0:forward",
+                      "327202468:1:forward",
+                      "327202468:2:forward",
+                      "327202468:3:forward",
+                      "327202468:4:forward",
+                      "327202468:5:forward",
+                      "327202468:6:forward",
+                      "327202468:7:forward",
+                      "463957104:0:reverse",
+                      "224132977:10:forward",
+                      "328333587:3:reverse",
+                      "328333587:2:reverse",
+                      "328333587:1:reverse",
+                      "328333587:0:reverse",
+                      "224132969:6:reverse",
+                      "224132969:5:reverse",
+                      "224132969:4:reverse",
+                      "224132969:3:reverse"
+                    ],
+                    "meters": 477.83600025876115,
+                    "minutes": 1.9113440010350446
+                  },
+                  {
+                    "osm_edges": [
+                      "224132969:3:reverse",
+                      "224132969:2:reverse",
+                      "224132969:1:reverse",
+                      "224132969:0:reverse",
+                      "327202467:1:reverse",
+                      "327202467:0:reverse",
+                      "1006160940:0:reverse",
+                      "1006160939:0:forward",
+                      "1006160939:1:forward",
+                      "1006160939:2:forward",
+                      "1495371415:0:forward",
+                      "1495371415:1:forward",
+                      "1006160941:0:forward",
+                      "1006160941:1:forward",
+                      "1006160941:2:forward",
+                      "1006160941:3:forward",
+                      "1006160941:4:forward",
+                      "1006160941:5:forward"
+                    ],
+                    "meters": 623.248653429586,
+                    "minutes": 2.492994613718344
+                  },
+                  {
+                    "osm_edges": [
+                      "1006160941:5:forward",
+                      "1006160941:6:forward",
+                      "1006160941:7:forward",
+                      "1006160941:8:forward",
+                      "1006160941:9:forward",
+                      "1006160947:0:forward",
+                      "1006160947:1:forward",
+                      "1006160947:2:forward",
+                      "1006160947:3:forward",
+                      "1085285458:0:forward",
+                      "1085285458:1:forward",
+                      "1085285460:0:forward",
+                      "1494588877:0:forward",
+                      "1494588877:1:forward",
+                      "1494588879:0:forward",
+                      "1494588879:1:forward",
+                      "1494588879:2:forward",
+                      "1494588879:3:forward",
+                      "1494588879:4:forward",
+                      "1085285455:0:forward",
+                      "1085285455:1:forward",
+                      "1085285455:2:forward",
+                      "1085285455:3:forward",
+                      "1085285455:4:forward",
+                      "1085285455:5:forward",
+                      "1085285455:6:forward",
+                      "1085285455:7:forward",
+                      "1085285455:8:forward",
+                      "1085285455:9:forward",
+                      "1085285455:10:forward"
+                    ],
+                    "meters": 750.2382649022954,
+                    "minutes": 3.0009530596091816
+                  },
+                  {
+                    "osm_edges": [
+                      "1085285455:10:forward",
+                      "1085285455:11:forward",
+                      "1085285455:12:forward",
+                      "1085285455:13:forward",
+                      "224258720:18:reverse",
+                      "224258720:17:reverse",
+                      "224258720:16:reverse",
+                      "224258720:15:reverse",
+                      "224258720:14:reverse",
+                      "224258720:13:reverse",
+                      "224258720:12:reverse",
+                      "224258720:11:reverse",
+                      "224258720:10:reverse",
+                      "224258720:9:reverse",
+                      "224258720:8:reverse",
+                      "224258720:7:reverse",
+                      "468733308:4:reverse",
+                      "468733308:3:reverse",
+                      "468733308:2:reverse",
+                      "468733308:1:reverse",
+                      "468733308:0:reverse",
+                      "444711470:0:forward",
+                      "444711470:1:forward",
+                      "444711470:2:forward",
+                      "444711470:3:forward",
+                      "444711470:4:forward",
+                      "444711470:5:forward",
+                      "444711470:6:forward",
+                      "444711470:7:forward",
+                      "444711470:8:forward",
+                      "444711470:9:forward",
+                      "919212897:10:forward",
+                      "919212897:11:forward",
+                      "1006160951:0:forward",
+                      "1006160956:0:forward",
+                      "1006160956:1:forward",
+                      "1006160956:2:forward",
+                      "1494588880:0:forward",
+                      "1494588875:0:forward",
+                      "1085285460:0:forward",
+                      "1494588876:0:forward",
+                      "1494588876:1:forward",
+                      "1006160952:0:forward"
+                    ],
+                    "meters": 766.2388215722276,
+                    "minutes": 3.0649552862889102
+                  },
+                  {
+                    "osm_edges": [
+                      "1006160952:0:forward",
+                      "1491416502:0:forward",
+                      "1491416502:1:forward",
+                      "370670210:0:forward",
+                      "370670210:1:forward",
+                      "1006153743:12:forward",
+                      "1006153743:13:forward",
+                      "1086833119:0:forward",
+                      "1086833119:1:forward",
+                      "1086833119:2:forward",
+                      "1086833119:3:forward",
+                      "1494588877:0:forward",
+                      "1494588877:1:forward",
+                      "1494588879:0:forward",
+                      "1494588879:1:forward",
+                      "1494588879:2:forward",
+                      "1494588879:3:forward",
+                      "1494588879:4:forward",
+                      "1085285455:0:forward",
+                      "1085285455:1:forward",
+                      "1085285455:2:forward",
+                      "1085285455:3:forward",
+                      "1085285455:4:forward",
+                      "1085285455:5:forward",
+                      "1085285455:6:forward",
+                      "1085285455:7:forward",
+                      "1085285455:8:forward",
+                      "1085285455:9:forward",
+                      "1085285455:10:forward",
+                      "1085285455:11:forward",
+                      "1085285455:12:forward",
+                      "1085285455:13:forward",
+                      "224258720:18:reverse",
+                      "224258720:17:reverse",
+                      "224258720:16:reverse",
+                      "539402129:1:reverse",
+                      "539402129:0:reverse",
+                      "37397731:25:reverse",
+                      "37397731:24:reverse",
+                      "37397731:23:reverse",
+                      "37397731:22:reverse",
+                      "37397731:21:reverse",
+                      "37397731:20:reverse",
+                      "37397731:19:reverse",
+                      "37398503:12:forward"
+                    ],
+                    "meters": 834.93068121771,
+                    "minutes": 3.33972272487084
+                  },
+                  {
+                    "osm_edges": [
+                      "37398503:12:forward",
+                      "263481186:0:forward",
+                      "547851670:0:forward",
+                      "547851670:1:forward",
+                      "463975842:5:reverse",
+                      "463975842:4:reverse",
+                      "463976352:0:forward",
+                      "463976352:1:forward",
+                      "463976352:2:forward",
+                      "463976352:3:forward",
+                      "463976352:4:forward",
+                      "463976352:5:forward",
+                      "463976352:6:forward",
+                      "463976352:7:forward",
+                      "463976352:8:forward",
+                      "515842288:8:forward",
+                      "515842288:9:forward",
+                      "515842288:10:forward",
+                      "515842288:11:forward"
+                    ],
+                    "meters": 627.04436947013,
+                    "minutes": 2.5081774778805204
+                  },
+                  {
+                    "osm_edges": [
+                      "515842288:11:forward",
+                      "515842288:12:forward",
+                      "515842288:13:forward",
+                      "515842288:14:forward",
+                      "515842288:15:forward",
+                      "515842288:16:forward",
+                      "383522418:10:reverse",
+                      "383522418:9:reverse",
+                      "383522418:8:reverse",
+                      "383522418:7:reverse",
+                      "383522418:6:reverse",
+                      "383522418:5:reverse",
+                      "383522418:4:reverse",
+                      "383522418:3:reverse",
+                      "383522418:2:reverse",
+                      "383522418:1:reverse",
+                      "383522418:0:reverse",
+                      "518036531:6:forward",
+                      "518036531:7:forward",
+                      "383522454:0:forward",
+                      "383522454:1:forward",
+                      "383522454:2:forward",
+                      "383522454:3:forward",
+                      "383522454:4:forward",
+                      "383522454:5:forward",
+                      "383522454:6:forward",
+                      "463920148:3:reverse",
+                      "463920148:2:reverse",
+                      "463920148:1:reverse",
+                      "463920148:0:reverse",
+                      "383522420:4:reverse",
+                      "383522420:3:reverse",
+                      "383522420:2:reverse",
+                      "383522420:1:reverse",
+                      "383522433:0:reverse",
+                      "303728970:13:forward",
+                      "303728970:14:forward",
+                      "303728970:15:forward",
+                      "383522478:3:reverse",
+                      "383522478:2:reverse",
+                      "383522478:1:reverse",
+                      "383522478:0:reverse",
+                      "463917185:5:reverse",
+                      "463917185:4:reverse",
+                      "463917185:3:reverse",
+                      "463917185:2:reverse",
+                      "463917185:1:reverse",
+                      "463917185:0:reverse",
+                      "303728909:0:reverse",
+                      "331322560:32:forward"
+                    ],
+                    "meters": 702.7366899868058,
+                    "minutes": 2.8109467599472233
+                  }
+                ],
+                "minutes": 21.52909392335006
+              },
+              {
+                "stops": [
+                  {
+                    "id": "113900059:1130009100",
+                    "wgs84": [
+                      126.9353844685,
+                      37.5446957205
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900072:1130010700",
+                    "wgs84": [
+                      126.9414168429,
+                      37.5462786361
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900152:1130014802",
+                    "wgs84": [
+                      126.9453441712,
+                      37.5520916812
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "615438227:7:forward:16.262",
+                    "wgs84": [
+                      126.94830673296255,
+                      37.554653472193856
+                    ],
+                    "proposal": true
+                  },
+                  {
+                    "id": "463948661:1:reverse:38.509",
+                    "wgs84": [
+                      126.94614446755757,
+                      37.55431262153487
+                    ],
+                    "proposal": true
+                  },
+                  {
+                    "id": "113900229:1130014802",
+                    "wgs84": [
+                      126.9460216273,
+                      37.5559135339
+                    ],
+                    "proposal": false
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "331322560:32:reverse",
+                      "303728909:0:forward",
+                      "463917185:0:forward",
+                      "463917185:1:forward",
+                      "463917185:2:forward",
+                      "463917185:3:forward",
+                      "463917185:4:forward",
+                      "463917185:5:forward",
+                      "383522478:0:forward",
+                      "383522478:1:forward",
+                      "383522478:2:forward",
+                      "383522478:3:forward",
+                      "303728970:15:reverse",
+                      "303728970:14:reverse",
+                      "303728970:13:reverse",
+                      "383522433:0:forward",
+                      "383522420:1:forward",
+                      "383522420:2:forward",
+                      "383522420:3:forward",
+                      "383522420:4:forward",
+                      "463920148:0:forward",
+                      "463920148:1:forward",
+                      "463920148:2:forward",
+                      "463920148:3:forward",
+                      "383522454:6:reverse",
+                      "383522454:5:reverse",
+                      "383522454:4:reverse",
+                      "383522454:3:reverse",
+                      "383522454:2:reverse",
+                      "383522454:1:reverse",
+                      "383522454:0:reverse",
+                      "518036531:7:reverse",
+                      "518036531:6:reverse",
+                      "383522418:0:forward",
+                      "383522418:1:forward",
+                      "463919617:0:forward",
+                      "463919617:1:forward",
+                      "463919617:2:forward",
+                      "463919617:3:forward",
+                      "463919617:4:forward",
+                      "463919617:5:forward",
+                      "463919617:6:forward",
+                      "463919617:7:forward",
+                      "463919617:8:forward",
+                      "463919617:9:forward",
+                      "463919617:10:forward",
+                      "463919617:11:forward",
+                      "463919617:12:forward",
+                      "463919617:13:forward",
+                      "463919617:14:forward",
+                      "463919617:15:forward",
+                      "463919617:16:forward",
+                      "463919617:17:forward",
+                      "515842288:24:forward",
+                      "515842288:25:forward",
+                      "515842287:26:reverse",
+                      "515842287:25:reverse",
+                      "515842287:24:reverse",
+                      "515842287:23:reverse",
+                      "515842287:22:reverse",
+                      "515842287:21:reverse"
+                    ],
+                    "meters": 760.6107615329033,
+                    "minutes": 3.042443046131613
+                  },
+                  {
+                    "osm_edges": [
+                      "515842287:21:reverse",
+                      "463933487:0:forward",
+                      "463933487:1:forward",
+                      "463933487:2:forward",
+                      "463933487:3:forward",
+                      "336021853:0:forward",
+                      "336021853:1:forward",
+                      "463933488:0:forward",
+                      "463933488:1:forward",
+                      "463933488:2:forward",
+                      "463933488:3:forward",
+                      "383506884:0:forward",
+                      "383506884:1:forward",
+                      "383506884:2:forward",
+                      "383506884:3:forward",
+                      "383506884:4:forward",
+                      "1567355868:0:forward",
+                      "220067987:6:forward",
+                      "220067987:7:forward",
+                      "1090392343:0:reverse",
+                      "327202467:44:reverse",
+                      "327202467:43:reverse",
+                      "327202467:42:reverse",
+                      "327202467:41:reverse",
+                      "327202467:40:reverse",
+                      "327202467:39:reverse",
+                      "327202467:38:reverse",
+                      "327202467:37:reverse",
+                      "327202467:36:reverse",
+                      "327202467:35:reverse",
+                      "327202467:34:reverse",
+                      "327202467:33:reverse",
+                      "327202467:32:reverse",
+                      "327202467:31:reverse",
+                      "327202467:30:reverse",
+                      "327202467:29:reverse",
+                      "327202467:28:reverse",
+                      "327202467:27:reverse",
+                      "327202467:26:reverse",
+                      "327202467:25:reverse",
+                      "327202467:24:reverse"
+                    ],
+                    "meters": 842.2300646592142,
+                    "minutes": 3.368920258636857
+                  },
+                  {
+                    "osm_edges": [
+                      "327202467:24:reverse",
+                      "327202467:23:reverse",
+                      "327202467:22:reverse",
+                      "327202467:21:reverse",
+                      "327202467:20:reverse",
+                      "327202467:19:reverse",
+                      "327202467:18:reverse",
+                      "327202467:17:reverse",
+                      "327202467:16:reverse",
+                      "327202467:15:reverse",
+                      "327202467:14:reverse",
+                      "463948661:0:forward",
+                      "463948661:1:forward",
+                      "615438227:0:forward",
+                      "615438227:1:forward",
+                      "615438227:2:forward",
+                      "615438227:3:forward",
+                      "615438227:4:forward",
+                      "615438227:5:forward",
+                      "615438227:6:forward",
+                      "615438227:7:forward"
+                    ],
+                    "meters": 479.4786858523092,
+                    "minutes": 1.9179147434092367
+                  },
+                  {
+                    "osm_edges": [
+                      "615438227:7:forward",
+                      "615438227:8:forward",
+                      "615438227:9:forward",
+                      "615438227:10:forward",
+                      "615438227:11:forward",
+                      "615438227:12:forward",
+                      "615438227:13:forward",
+                      "615438227:14:forward",
+                      "615438227:15:forward",
+                      "1420913675:2:reverse",
+                      "224132969:10:reverse",
+                      "224132969:9:reverse",
+                      "224132969:8:reverse",
+                      "224132969:7:reverse",
+                      "328333587:0:forward",
+                      "328333587:1:forward",
+                      "328333587:2:forward",
+                      "328333587:3:forward",
+                      "224132979:0:forward",
+                      "224132979:1:forward",
+                      "224132979:2:forward",
+                      "327202468:10:reverse",
+                      "1390362435:0:forward",
+                      "1390362435:1:forward",
+                      "1390362435:2:forward",
+                      "1390362435:3:forward",
+                      "1390362435:4:forward",
+                      "1390362435:5:forward",
+                      "1390362435:6:forward",
+                      "615438227:4:reverse",
+                      "615438227:3:reverse",
+                      "615438227:2:reverse",
+                      "615438227:1:reverse",
+                      "615438227:0:reverse",
+                      "463948661:1:reverse"
+                    ],
+                    "meters": 797.0744243333372,
+                    "minutes": 3.188297697333349
+                  },
+                  {
+                    "osm_edges": [
+                      "463948661:1:reverse",
+                      "463948661:0:reverse",
+                      "327202467:13:reverse",
+                      "327202467:12:reverse",
+                      "327202467:11:reverse",
+                      "327202467:10:reverse",
+                      "327202467:9:reverse",
+                      "327202467:8:reverse",
+                      "327202467:7:reverse",
+                      "327202467:6:reverse",
+                      "327202467:5:reverse"
+                    ],
+                    "meters": 195.7251631935838,
+                    "minutes": 0.7829006527743352
+                  }
+                ],
+                "minutes": 14.100476398285391
+              }
+            ],
+            "turnarounds": [
+              {
+                "osm_edges": [
+                  "331322560:32:forward",
+                  "781673885:2:reverse",
+                  "781673885:1:reverse",
+                  "781673885:0:reverse",
+                  "463917185:0:forward",
+                  "463917185:1:forward",
+                  "463917185:2:forward",
+                  "463917185:3:forward",
+                  "303728973:1:reverse",
+                  "303728973:0:reverse",
+                  "331322560:31:forward",
+                  "303728909:0:forward",
+                  "781673885:0:forward",
+                  "781673885:1:forward",
+                  "781673885:2:forward",
+                  "331322560:32:reverse"
+                ],
+                "meters": 227.73506926291026,
+                "minutes": 0.910940277051641
+              },
+              {
+                "osm_edges": [
+                  "327202467:5:reverse",
+                  "327202467:4:reverse",
+                  "327202467:3:reverse",
+                  "327202467:2:reverse",
+                  "327202467:1:reverse",
+                  "1006153751:0:forward",
+                  "1006153751:1:forward",
+                  "1006153751:2:forward",
+                  "183272503:1:forward",
+                  "463938970:1:reverse",
+                  "463938970:0:reverse",
+                  "224132969:1:reverse",
+                  "224132969:0:reverse",
+                  "327202467:2:forward",
+                  "327202467:3:forward",
+                  "327202467:4:forward",
+                  "327202467:5:forward"
+                ],
+                "meters": 271.4385167546738,
+                "minutes": 1.0857540670186951
+              }
+            ]
+          }
+        },
+        {
+          "seed": 44,
+          "test": {
+            "score": 2.5717176897619494,
+            "od_score": 5.143435379523899,
+            "access_score": 0.0,
+            "morning": {
+              "improved_trips": 86.74840126085597,
+              "trips": 2145.999524603927,
+              "minutes_saved": 516.5188314842235,
+              "access_base": 255.6170066028018,
+              "access_new": 255.6170066028018,
+              "od_score": 4.042330870360586,
+              "access_score": 0.0
+            },
+            "evening": {
+              "improved_trips": 159.88602013784276,
+              "trips": 2649.130640354584,
+              "minutes_saved": 1002.2859414874684,
+              "access_base": 284.08460001401716,
+              "access_new": 284.08460001401716,
+              "od_score": 6.035414701799763,
+              "access_score": 0.0
+            }
+          },
+          "test_including_oct27_morning": {
+            "score": 2.5568094963952057,
+            "od_score": 5.113618992790411,
+            "access_score": 0.0,
+            "morning": {
+              "improved_trips": 95.00753518331057,
+              "trips": 2335.4713740020316,
+              "minutes_saved": 565.2731933124464,
+              "access_base": 284.0478462944706,
+              "access_new": 284.0478462944706,
+              "od_score": 4.068023964708545,
+              "access_score": 0.0
+            },
+            "evening": {
+              "improved_trips": 159.88602013784276,
+              "trips": 2649.130640354584,
+              "minutes_saved": 1002.2859414874684,
+              "access_base": 284.08460001401716,
+              "access_new": 284.08460001401716,
+              "od_score": 6.035414701799763,
+              "access_score": 0.0
+            }
+          },
+          "route": {
+            "directions": [
+              {
+                "stops": [
+                  {
+                    "id": "615438227:7:reverse:0.797",
+                    "wgs84": [
+                      126.94832369483657,
+                      37.55466129860555
+                    ],
+                    "proposal": true
+                  },
+                  {
+                    "id": "224132972:2:forward:100.000",
+                    "wgs84": [
+                      126.94657598899754,
+                      37.55443587614808
+                    ],
+                    "proposal": true
+                  },
+                  {
+                    "id": "113000121:1130014702",
+                    "wgs84": [
+                      126.9439464603,
+                      37.5504951872
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900072:1130010700",
+                    "wgs84": [
+                      126.9414168429,
+                      37.5462786361
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900058:1130011500",
+                    "wgs84": [
+                      126.9371834845,
+                      37.5471721489
+                    ],
+                    "proposal": false
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "615438227:7:reverse",
+                      "615438227:6:reverse",
+                      "615438227:5:reverse",
+                      "615438227:4:reverse",
+                      "615438227:3:reverse",
+                      "328333585:0:forward",
+                      "327202468:3:reverse",
+                      "327202468:2:reverse",
+                      "224132972:2:forward"
+                    ],
+                    "meters": 370.81731489883254,
+                    "minutes": 1.48326925959533
+                  },
+                  {
+                    "osm_edges": [
+                      "224132972:2:forward",
+                      "463948661:1:reverse",
+                      "463948661:0:reverse",
+                      "327202467:14:forward",
+                      "327202467:15:forward",
+                      "327202467:16:forward",
+                      "327202467:17:forward",
+                      "327202467:18:forward",
+                      "327202467:19:forward",
+                      "327202467:20:forward",
+                      "327202467:21:forward",
+                      "327202467:22:forward",
+                      "327202467:23:forward",
+                      "327202467:24:forward",
+                      "327202467:25:forward",
+                      "327202467:26:forward",
+                      "327202467:27:forward",
+                      "327202467:28:forward",
+                      "327202467:29:forward",
+                      "327202467:30:forward",
+                      "327202467:31:forward"
+                    ],
+                    "meters": 556.100375663627,
+                    "minutes": 2.224401502654508
+                  },
+                  {
+                    "osm_edges": [
+                      "327202467:31:forward",
+                      "327202467:32:forward",
+                      "327202467:33:forward",
+                      "327202467:34:forward",
+                      "327202467:35:forward",
+                      "327202467:36:forward",
+                      "327202467:37:forward",
+                      "327202467:38:forward",
+                      "327202467:39:forward",
+                      "327202467:40:forward",
+                      "327202467:41:forward",
+                      "327202467:42:forward",
+                      "327202467:43:forward",
+                      "327202467:44:forward",
+                      "1090392343:0:forward",
+                      "220067987:7:reverse",
+                      "220067987:6:reverse",
+                      "220067987:5:reverse",
+                      "220067987:4:reverse",
+                      "220067987:3:reverse",
+                      "220067987:2:reverse",
+                      "220067987:1:reverse",
+                      "220067987:0:reverse",
+                      "515842287:26:reverse",
+                      "515842287:25:reverse",
+                      "515842287:24:reverse",
+                      "515842287:23:reverse",
+                      "515842287:22:reverse",
+                      "515842287:21:reverse"
+                    ],
+                    "meters": 584.5749132543998,
+                    "minutes": 2.3382996530175992
+                  },
+                  {
+                    "osm_edges": [
+                      "515842287:21:reverse",
+                      "463933487:0:forward",
+                      "463933487:1:forward",
+                      "463933487:2:forward",
+                      "463933487:3:forward",
+                      "336021853:0:forward",
+                      "336021843:1:reverse",
+                      "336021843:0:reverse",
+                      "220067987:3:reverse",
+                      "220067987:2:reverse",
+                      "220067987:1:reverse",
+                      "220067987:0:reverse",
+                      "515842288:25:reverse",
+                      "515842288:24:reverse",
+                      "515842288:23:reverse",
+                      "515842288:22:reverse",
+                      "515842288:21:reverse",
+                      "515842288:20:reverse",
+                      "515842288:19:reverse",
+                      "515842288:18:reverse",
+                      "515842288:17:reverse",
+                      "383522424:10:reverse",
+                      "383522424:9:reverse",
+                      "383522424:8:reverse",
+                      "383522424:7:reverse",
+                      "383522424:6:reverse",
+                      "463976557:0:forward",
+                      "463976557:1:forward",
+                      "463976557:2:forward",
+                      "463976557:3:forward",
+                      "463976557:4:forward",
+                      "463976557:5:forward",
+                      "463976557:6:forward",
+                      "463976557:7:forward",
+                      "463976557:8:forward",
+                      "515842288:11:forward"
+                    ],
+                    "meters": 613.5249589796662,
+                    "minutes": 2.4540998359186648
+                  }
+                ],
+                "minutes": 10.000070251186102
+              },
+              {
+                "stops": [
+                  {
+                    "id": "113900146:1130011600",
+                    "wgs84": [
+                      126.9373247519,
+                      37.5474092121
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900136:1130010800",
+                    "wgs84": [
+                      126.9417132655,
+                      37.5463896176
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "113900152:1130014802",
+                    "wgs84": [
+                      126.9453441712,
+                      37.5520916812
+                    ],
+                    "proposal": false
+                  },
+                  {
+                    "id": "615438227:7:forward:16.262",
+                    "wgs84": [
+                      126.94830673296255,
+                      37.554653472193856
+                    ],
+                    "proposal": true
+                  }
+                ],
+                "paths": [
+                  {
+                    "osm_edges": [
+                      "515842288:11:reverse",
+                      "463976557:8:reverse",
+                      "463976557:7:reverse",
+                      "463976557:6:reverse",
+                      "463976557:5:reverse",
+                      "463976557:4:reverse",
+                      "463976557:3:reverse",
+                      "463976557:2:reverse",
+                      "463976557:1:reverse",
+                      "463976557:0:reverse",
+                      "383522424:6:forward",
+                      "383522424:7:forward",
+                      "383522424:8:forward",
+                      "383522424:9:forward",
+                      "383522424:10:forward",
+                      "515842288:17:forward",
+                      "515842288:18:forward",
+                      "515842288:19:forward",
+                      "515842288:20:forward",
+                      "515842288:21:forward",
+                      "515842288:22:forward",
+                      "515842288:23:forward",
+                      "515842288:24:forward",
+                      "515842288:25:forward",
+                      "220067987:0:forward",
+                      "220067987:1:forward",
+                      "220067987:2:forward",
+                      "220067987:3:forward",
+                      "336021843:0:forward",
+                      "336021843:1:forward",
+                      "336021853:0:reverse",
+                      "463933487:3:reverse",
+                      "463933487:2:reverse",
+                      "463933487:1:reverse",
+                      "463933487:0:reverse",
+                      "515842287:21:forward"
+                    ],
+                    "meters": 605.2230913450198,
+                    "minutes": 2.4208923653800793
+                  },
+                  {
+                    "osm_edges": [
+                      "515842287:21:forward",
+                      "515842287:22:forward",
+                      "515842287:23:forward",
+                      "515842287:24:forward",
+                      "515842287:25:forward",
+                      "515842287:26:forward",
+                      "220067987:0:forward",
+                      "220067987:1:forward",
+                      "220067987:2:forward",
+                      "220067987:3:forward",
+                      "220067987:4:forward",
+                      "220067987:5:forward",
+                      "220067987:6:forward",
+                      "220067987:7:forward",
+                      "1090392343:0:reverse",
+                      "327202467:44:reverse",
+                      "327202467:43:reverse",
+                      "327202467:42:reverse",
+                      "327202467:41:reverse",
+                      "327202467:40:reverse",
+                      "327202467:39:reverse",
+                      "327202467:38:reverse",
+                      "327202467:37:reverse",
+                      "327202467:36:reverse",
+                      "327202467:35:reverse",
+                      "327202467:34:reverse",
+                      "327202467:33:reverse",
+                      "327202467:32:reverse",
+                      "327202467:31:reverse",
+                      "327202467:30:reverse",
+                      "327202467:29:reverse",
+                      "327202467:28:reverse",
+                      "327202467:27:reverse",
+                      "327202467:26:reverse",
+                      "327202467:25:reverse",
+                      "327202467:24:reverse"
+                    ],
+                    "meters": 827.7495100933488,
+                    "minutes": 3.3109980403733954
+                  },
+                  {
+                    "osm_edges": [
+                      "327202467:24:reverse",
+                      "327202467:23:reverse",
+                      "327202467:22:reverse",
+                      "327202467:21:reverse",
+                      "327202467:20:reverse",
+                      "327202467:19:reverse",
+                      "327202467:18:reverse",
+                      "327202467:17:reverse",
+                      "327202467:16:reverse",
+                      "327202467:15:reverse",
+                      "327202467:14:reverse",
+                      "463948661:0:forward",
+                      "463948661:1:forward",
+                      "615438227:0:forward",
+                      "615438227:1:forward",
+                      "615438227:2:forward",
+                      "615438227:3:forward",
+                      "615438227:4:forward",
+                      "615438227:5:forward",
+                      "615438227:6:forward",
+                      "615438227:7:forward"
+                    ],
+                    "meters": 479.4786858523092,
+                    "minutes": 1.9179147434092367
+                  }
+                ],
+                "minutes": 8.84980514916271
+              }
+            ],
+            "turnarounds": [
+              {
+                "osm_edges": [
+                  "515842288:11:forward",
+                  "515842288:12:forward",
+                  "383522440:0:forward",
+                  "383522440:1:forward",
+                  "383522424:6:forward",
+                  "383522424:7:forward",
+                  "383522424:8:forward",
+                  "383522424:9:forward",
+                  "383522424:10:forward",
+                  "515842288:16:reverse",
+                  "515842288:15:reverse",
+                  "515842288:14:reverse",
+                  "515842288:13:reverse",
+                  "515842288:12:reverse",
+                  "515842288:11:reverse"
+                ],
+                "meters": 308.60875349564895,
+                "minutes": 1.234435013982596
+              },
+              {
+                "osm_edges": [
+                  "615438227:7:forward",
+                  "615438227:8:forward",
+                  "615438227:9:forward",
+                  "615438227:10:forward",
+                  "615438227:11:forward",
+                  "615438227:12:forward",
+                  "615438227:13:forward",
+                  "615438227:14:forward",
+                  "615438227:15:forward",
+                  "1420913675:2:reverse",
+                  "224132969:10:reverse",
+                  "224132969:9:reverse",
+                  "224132969:8:reverse",
+                  "224132969:7:reverse",
+                  "328333587:0:forward",
+                  "328333587:1:forward",
+                  "328333587:2:forward",
+                  "328333587:3:forward",
+                  "224132979:0:forward",
+                  "224132979:1:forward",
+                  "224132979:2:forward",
+                  "224132979:3:forward",
+                  "224132979:4:forward",
+                  "224132979:5:forward",
+                  "1420914934:0:forward",
+                  "1420914934:1:forward",
+                  "1420914934:2:forward",
+                  "615438227:7:reverse"
+                ],
+                "meters": 632.3217491727986,
+                "minutes": 2.5292869966911944
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "dated_layers": {
+    "train": 84,
+    "validation": 20,
+    "test": 38
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "yeomni4-fixed-terminal-pair-v1",
+  "id": "ewha-station-idaebugo",
+  "label": "이대역–이대부고",
+  "network_commit": "143a34ad509cb3346683e93654bf5aafe553bba9",
+  "terminal_pair": [
+    "113000117:1130014702",
+    "113000118:1130014802",
+    "112000037:338083015:1:forward",
+    "112000038:1496980963:5:forward"
+  ],
+  "stop_roles": [
+    "염리4 쪽 왕편 출발 · 이대역교차로",
+    "염리4 쪽 복귀편 도착 · 이대역5번출구",
+    "외부 쪽 왕편 도착 · 이대부고 ARS 13120",
+    "외부 쪽 복귀편 출발 · 이대부고 ARS 13121"
+  ],
+  "selection": "외부는 공유 도로망의 봉원 회차가 보완된 이대부고로 고정했다. 염리4 쪽은 두 정차 위치 모두 TOPIS 회차 근거가 있는 이대역교차로와 이대역5번출구를 사용한다. 가능한 두 역할 순서 가운데 OSM 도로망상 최단 회차 거리가 짧은 순서를 선택했다. 노선 점수는 기종점 선정에 쓰지 않았다.",
+  "terminal_evidence": {
+    "site_published_turnarounds": {"113000117": ["100100288"], "113000118": ["100100451"]},
+    "outer_published_turnarounds": {"112000037": ["100100331", "100100495"]},
+    "operating_evidence_file": "roundtrip/evidence_audit.json",
+    "outer_pair_osm_file": "roundtrip/idae_bugo_osm.json"
+  },
+  "shortest_turnaround_screen_m": {"site": 298.6, "outer": 216.8}
+}

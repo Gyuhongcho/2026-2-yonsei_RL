@@ -26,3 +26,21 @@ python3 -m roundtrip_model.diagnostics /tmp/yeomni4-comparison.json --output /tm
 - 기종점은 120m 이내의 반대 방향 정차 지점 조합 중 회차가 가능한 곳에서 만든다. 염리4 쪽은 적어도 한 지점이 필수 접근점을 서비스하는 조합이다. 출발·복귀의 각 방향에서 모든 필수 접근점을 서비스해야 한다. 도로 탐색은 동일 정차점·도착 회전 상태별 최단 경로를 유지하므로, 같은 회전 상태에서 더 긴 우회 경로가 있어도 생략될 수 있다.
 - 빔 부분 순위의 연속형 편익은 첫 학습일에서 계산한다. 출입구 서비스, 남은 운행시간과 목표까지의 진행 정도도 사용한다. Monte Carlo Control은 성공 시 공통 점수, 실패 시 −1점, 중간 보상 0을 사용하고 할인율은 1이다. 동일 Q값의 행동 중에서는 공통 도로망에서 남은 정차 수 하한이 낮은 쪽을 우선한다. 두 방법 모두 완성 점수를 요청할 때마다 예산을 사용한다.
 - 날짜별 현행 버스 운행시간과 운행횟수로 기준망을 재계산한다. 정류장별 횟수가 빠진 경우 같은 노선·시각의 중앙값을 쓰고, 구간시간이 빠진 경우 정류소 좌표에서 계산한 거리의 1.35배와 설정 속도로 추정한다. 철도·보행은 커밋에 포함된 참고 자료를 사용한다. 통행량은 입주 후 추정값이다. 제안 정차와 회차의 실차 가능성은 최종 권고 단계의 현장 확인 대상이다.
+
+
+## 공통 기종점 실험
+
+이대역 쪽과 이대부고의 방향별 정차 지점 네 곳, 운영 근거와 사전 선정 규칙은 [기종점 프로필](../data/yeomni4_stage2/roundtrip/fixed_terminal_pair_idae.json)에 기록했다. `--terminal-profile`은 이 조합을 두 방법에 동일하게 고정하고 프로필을 결과 JSON에 담는다. 아래 세 실행은 보완된 같은 탐색망, 시드 42·43·44, 이전 실험에서 선택한 빔 폭 8과 ε=0.35를 쓴다.
+
+```sh
+profile=data/yeomni4_stage2/roundtrip/fixed_terminal_pair_idae.json
+
+python3 -m roundtrip_model --terminal-profile "$profile" \
+  --beam-widths 8 --epsilons .35 --seeds 42 43 44 --budget 12 --output /tmp/yeomni4-fixed-idae.json
+python3 -m roundtrip_model --terminal-profile "$profile" \
+  --beam-widths 8 --epsilons .35 --seeds 42 43 44 --budget 8 --output /tmp/yeomni4-fixed-idae-matched-8.json
+python3 -m roundtrip_model \
+  --beam-widths 8 --epsilons .35 --seeds 42 43 44 --budget 12 --output /tmp/yeomni4-free-same-network.json
+```
+
+`completed_evaluations`는 완성 노선 평가 요청 수이며, `unique_completed_routes`는 그 안에서 정차 순서와 양방향 도로·회차 링크열이 서로 다른 왕복안 수다. 같은 안을 다시 평가하면 요청 예산을 한 건 쓴다. [결과 및 해석](../공통_기종점_실험_결과.md)

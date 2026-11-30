@@ -171,11 +171,18 @@ class Budget:
         self.evaluator, self.limit = evaluator, limit
         self.used, self.best = 0, None
         self.trace = []
+        self.routes = set()
+
+    @property
+    def unique_count(self):
+        return len(self.routes)
 
     def score(self, state):
         if self.used >= self.limit:
             raise RuntimeError("Completed route evaluation budget exhausted")
         self.used += 1
+        signature = tuple((leg.stops, tuple(path.edges for path in leg.paths)) for leg in state.legs)
+        self.routes.add((signature, tuple(path.edges for path in state.turns)))
         result = self.evaluator.score(state)
         if self.best is None or result["score"] > self.best[0]["score"]:
             self.best = result, state
